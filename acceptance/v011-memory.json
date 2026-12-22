@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-04",
+  "hostVersion": "1.149.0",
+  "sampleIntervalMs": 5,
+  "samples": [
+    {
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "extensionHost",
+      "previewBytes": 1048576,
+      "peakDeltaMiB": {
+        "rss": 74.63,
+        "heapUsed": 3.06,
+        "arrayBuffers": 0,
+        "external": 81.52
+      },
+      "durationMs": 303,
+      "processRssDeltaMiB": 74.63,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "extensionHost",
+      "previewBytes": 1048576,
+      "peakDeltaMiB": {
+        "rss": 70.88,
+        "heapUsed": 3.13,
+        "arrayBuffers": 0,
+        "external": 74.28
+      },
+      "durationMs": 522,
+      "processRssDeltaMiB": 70.88,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "extensionHost",
+      "previewBytes": 1048576,
+      "peakDeltaMiB": {
+        "rss": 72.34,
+        "heapUsed": 3.83,
+        "arrayBuffers": 0,
+        "external": 78.11
+      },
+      "durationMs": 467,
+      "processRssDeltaMiB": 72.34,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "peakDeltaMiB": {
+        "rss": 73.04,
+        "heapUsed": 3.02,
+        "arrayBuffers": 0,
+        "external": 77.17
+      },
+      "durationMs": 317,
+      "processRssDeltaMiB": 73.04,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "peakDeltaMiB": {
+        "rss": 76.29,
+        "heapUsed": 4.79,
+        "arrayBuffers": 0,
+        "external": 79.18
+      },
+      "durationMs": 453,
+      "processRssDeltaMiB": 76.29,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "peakDeltaMiB": {
+        "rss": 68.37,
+        "heapUsed": 3.06,
+        "arrayBuffers": 0,
+        "external": 73.36
+      },
+      "durationMs": 475,
+      "processRssDeltaMiB": 68.37,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "node",
+      "previewBytes": 1048576,
+      "peakDeltaMiB": {
+        "rss": 35.47,
+        "heapUsed": 2.17,
+        "arrayBuffers": 27.23,
+        "external": 29.16
+      },
+      "durationMs": 269,
+      "processRssDeltaMiB": 35.47,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "node",
+      "previewBytes": 1048576,
+      "peakDeltaMiB": {
+        "rss": 37.65,
+        "heapUsed": 2.21,
+        "arrayBuffers": 28.6,
+        "external": 29.54
+      },
+      "durationMs": 272,
+      "processRssDeltaMiB": 37.65,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "node",
+      "previewBytes": 1048576,
+      "peakDeltaMiB": {
+        "rss": 37.32,
+        "heapUsed": 2.66,
+        "arrayBuffers": 28.48,
+        "external": 31.29
+      },
+      "durationMs": 287,
+      "processRssDeltaMiB": 37.32,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "node",
+      "previewBytes": 0,
+      "peakDeltaMiB": {
+        "rss": 35.64,
+        "heapUsed": 2.15,
+        "arrayBuffers": 26.48,
+        "external": 30.04
+      },
+      "durationMs": 264,
+      "processRssDeltaMiB": 35.64,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "node",
+      "previewBytes": 0,
+      "peakDeltaMiB": {
+        "rss": 36.54,
+        "heapUsed": 2.57,
+        "arrayBuffers": 27.23,
+        "external": 28.91
+      },
+      "durationMs": 294,
+      "processRssDeltaMiB": 36.54,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "processKind": "node",
+      "previewBytes": 0,
+      "peakDeltaMiB": {
+        "rss": 34.27,
+        "heapUsed": 2.18,
+        "arrayBuffers": 25.35,
+        "external": 29.04
+      },
+      "durationMs": 285,
+      "processRssDeltaMiB": 34.27,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    }
+  ]
+}

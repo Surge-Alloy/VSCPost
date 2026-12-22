@@ -1,0 +1,186 @@
+{
+  "platform": "win32/x64",
+  "date": "2026-12-16",
+  "memoryUnit": "bytes",
+  "webviewMetric": "Runtime.getHeapUsage.usedSize",
+  "runs": [
+    {
+      "vscode": "1.100.0",
+      "node": "20.19.0",
+      "electron": "34.5.1",
+      "samples": [
+        {
+          "mib": 100,
+          "codec": "hex",
+          "bytes": 209715200,
+          "digest": "24c17c715f50d8f1972a3ef4cc1c04902aa687ec4024b89c6bdb4a9a78ff60c2",
+          "baseRss": 160817152,
+          "peakRss": 162811904,
+          "baseHeap": 1631568,
+          "peakHeap": 1798116,
+          "samples": 48,
+          "leftovers": 0,
+          "roundTrip": false
+        },
+        {
+          "mib": 100,
+          "codec": "base64",
+          "bytes": 139810136,
+          "digest": "56209ab693ecf4fb6e6996ebafa6b9a24665e549ad9a72c05e7f6b9fcdeccf8f",
+          "baseRss": 163311616,
+          "peakRss": 163569664,
+          "baseHeap": 1803104,
+          "peakHeap": 1952020,
+          "samples": 43,
+          "leftovers": 0,
+          "roundTrip": false
+        },
+        {
+          "mib": 25,
+          "codec": "hex",
+          "bytes": 52428800,
+          "digest": "bc1965089b5c6b37fe31613cb2ebf57dd52b9df6160d9113dec83d3e7189dc8e",
+          "baseRss": 164048896,
+          "peakRss": 164249600,
+          "baseHeap": 1977588,
+          "peakHeap": 2024424,
+          "samples": 20,
+          "leftovers": 0,
+          "roundTrip": true
+        },
+        {
+          "mib": 25,
+          "codec": "base64",
+          "bytes": 34952536,
+          "digest": "1d2afdf065b6b5a7b68c9535f7701e0371a243b0de5f5a875a2e0a91b6d17cdd",
+          "baseRss": 164691968,
+          "peakRss": 164765696,
+          "baseHeap": 2110784,
+          "peakHeap": 2154192,
+          "samples": 16,
+          "leftovers": 0,
+          "roundTrip": true
+        },
+        {
+          "mib": 1,
+          "codec": "hex",
+          "bytes": 2097152,
+          "digest": "003539b22036882527418a78f4561b9b2c2b3b6042f52905295de42c424b0dd8",
+          "baseRss": 165142528,
+          "peakRss": 166277120,
+          "baseHeap": 2219288,
+          "peakHeap": 2227180,
+          "samples": 2,
+          "leftovers": 0,
+          "roundTrip": true
+        },
+        {
+          "mib": 1,
+          "codec": "base64",
+          "bytes": 1398104,
+          "digest": "2dc0e442f3fdf32f8db3ce23c2acfe84320c494f2789831df4bd56135e20781c",
+          "baseRss": 165724160,
+          "peakRss": 165961728,
+          "baseHeap": 1806240,
+          "peakHeap": 1814144,
+          "samples": 2,
+          "leftovers": 0,
+          "roundTrip": true
+        }
+      ],
+      "cancel": {
+        "cancelMs": 64,
+        "leftovers": 0
+      }
+    },
+    {
+      "vscode": "1.151.0",
+      "node": "24.22.3",
+      "electron": "43.8.13",
+      "samples": [
+        {
+          "mib": 100,
+          "codec": "hex",
+          "bytes": 209715200,
+          "digest": "24c17c715f50d8f1972a3ef4cc1c04902aa687ec4024b89c6bdb4a9a78ff60c2",
+          "baseRss": 234627072,
+          "peakRss": 248475648,
+          "baseHeap": 2630320,
+          "peakHeap": 2680828,
+          "samples": 43,
+          "leftovers": 0,
+          "roundTrip": false
+        },
+        {
+          "mib": 100,
+          "codec": "base64",
+          "bytes": 139810136,
+          "digest": "56209ab693ecf4fb6e6996ebafa6b9a24665e549ad9a72c05e7f6b9fcdeccf8f",
+          "baseRss": 256196608,
+          "peakRss": 259915776,
+          "baseHeap": 2291900,
+          "peakHeap": 2438076,
+          "samples": 40,
+          "leftovers": 0,
+          "roundTrip": false
+        },
+        {
+          "mib": 25,
+          "codec": "hex",
+          "bytes": 52428800,
+          "digest": "bc1965089b5c6b37fe31613cb2ebf57dd52b9df6160d9113dec83d3e7189dc8e",
+          "baseRss": 257736704,
+          "peakRss": 257847296,
+          "baseHeap": 2470044,
+          "peakHeap": 2512584,
+          "samples": 10,
+          "leftovers": 0,
+          "roundTrip": true
+        },
+        {
+          "mib": 25,
+          "codec": "base64",
+          "bytes": 34952536,
+          "digest": "1d2afdf065b6b5a7b68c9535f7701e0371a243b0de5f5a875a2e0a91b6d17cdd",
+          "baseRss": 258203648,
+          "peakRss": 258220032,
+          "baseHeap": 2593444,
+          "peakHeap": 2634832,
+          "samples": 11,
+          "leftovers": 0,
+          "roundTrip": true
+        },
+        {
+          "mib": 1,
+          "codec": "hex",
+          "bytes": 2097152,
+          "digest": "003539b22036882527418a78f4561b9b2c2b3b6042f52905295de42c424b0dd8",
+          "baseRss": 258420736,
+          "peakRss": 258596864,
+          "baseHeap": 2695376,
+          "peakHeap": 2710340,
+          "samples": 1,
+          "leftovers": 0,
+          "roundTrip": true
+        },
+        {
+          "mib": 1,
+          "codec": "base64",
+          "bytes": 1398104,
+          "digest": "2dc0e442f3fdf32f8db3ce23c2acfe84320c494f2789831df4bd56135e20781c",
+          "baseRss": 259182592,
+          "peakRss": 259448832,
+          "baseHeap": 2728584,
+          "peakHeap": 2735812,
+          "samples": 1,
+          "leftovers": 0,
+          "roundTrip": true
+        }
+      ],
+      "cancel": {
+        "cancelMs": 17,
+        "leftovers": 0
+      }
+    }
+  ]
+}

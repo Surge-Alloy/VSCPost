@@ -1,0 +1,284 @@
+{
+  "name": "vscpost",
+  "displayName": "VSCPost",
+  "description": "A local HTTP/HTTPS request workbench for VS Code.",
+  "publisher": "vscpost",
+  "version": "0.13.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Surge-Alloy/VSCPost.git"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%trust.description%"
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vscpost",
+          "title": "VSCPost",
+          "icon": "media/activity.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "vscpost-scratchpad-secondary",
+          "title": "%view.scratchpad%",
+          "icon": "media/activity.svg",
+          "when": "vscpost.secondarySidebarSupported"
+        }
+      ]
+    },
+    "views": {
+      "vscpost": [
+        {
+          "id": "vscpost.home",
+          "type": "webview",
+          "name": "%view.home%"
+        },
+        {
+          "id": "vscpost.scratchpad",
+          "type": "webview",
+          "name": "%view.scratchpad%",
+          "when": "!vscpost.secondarySidebarSupported",
+          "visibility": "collapsed",
+          "icon": "media/activity.svg"
+        }
+      ],
+      "vscpost-scratchpad-secondary": [
+        {
+          "id": "vscpost.scratchpad.secondary.view",
+          "type": "webview",
+          "name": "%view.scratchpad%",
+          "when": "vscpost.secondarySidebarSupported"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "vscpost.prepareHistoryDowngrade",
+        "title": "%command.prepareHistoryDowngrade%",
+        "category": "VSCPost"
+      },
+      {
+        "command": "vscpost.openScratchpad",
+        "title": "%command.openScratchpad%",
+        "category": "VSCPost"
+      },
+      {
+        "command": "vscpost.newRequest",
+        "title": "%command.newRequest%",
+        "category": "VSCPost"
+      },
+      {
+        "command": "vscpost.saveRequest",
+        "title": "%command.saveRequest%",
+        "category": "VSCPost"
+      },
+      {
+        "command": "vscpost.captureTemporary",
+        "title": "%command.captureTemporary%",
+        "category": "VSCPost"
+      },
+      {
+        "command": "vscpost.capturePersistent",
+        "title": "%command.capturePersistent%",
+        "category": "VSCPost"
+      },
+      {
+        "command": "vscpost.captureClipboard",
+        "title": "%command.captureClipboard%",
+        "category": "VSCPost"
+      }
+    ],
+    "keybindings": [
+      {"command": "vscpost.saveRequest", "key": "ctrl+s", "mac": "cmd+s", "when": "webviewFocus && activeWebviewPanelId == 'vscpost.workbench'"},
+      {"command": "vscpost.captureTemporary", "key": "ctrl+k ctrl+g", "when": "editorTextFocus && editorHasSelection"},
+      {"command": "vscpost.capturePersistent", "key": "ctrl+k ctrl+shift+g", "when": "editorTextFocus && editorHasSelection"}
+    ],
+    "configuration": {
+      "title": "VSCPost",
+      "properties": {
+        "vscpost.editor.showLineEndings": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.showLineEndings%"
+        },
+        "vscpost.highlights.enabled": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.enabled%"
+        },
+        "vscpost.highlights.categories.contest": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.contest%"},
+        "vscpost.highlights.categories.auth": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.auth%"},
+        "vscpost.highlights.categories.result": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.result%"},
+        "vscpost.highlights.categories.path": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.path%"},
+        "vscpost.highlights.categories.encoding": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.encoding%"},
+        "vscpost.highlights.categories.system": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.system%"},
+        "vscpost.highlights.categories.database": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.database%"},
+        "vscpost.tools.hover.enabled": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "自动预览普通字段中疑似编码的文本。关闭不影响手动转换。"
+        },
+        "vscpost.tools.hover.delayMs": {
+          "type": "integer",
+          "scope": "application",
+          "default": 400,
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "鼠标停留或键盘聚焦后显示预览的延迟（毫秒）。"
+        },
+        "vscpost.tools.disabled": {
+          "type": "array",
+          "scope": "application",
+          "default": [],
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "base64",
+              "url",
+              "hex",
+              "radix",
+              "morse",
+              "rc4",
+              "md5"
+            ]
+          },
+          "description": "禁用指定工具的自动识别和手动转换。"
+        },
+        "vscpost.proxy.mode": {
+          "type": "string",
+          "scope": "machine",
+          "enum": [
+            "direct",
+            "inherit"
+          ],
+          "default": "direct",
+          "description": "%config.proxyMode%"
+        },
+        "vscpost.timeoutMs": {
+          "type": "integer",
+          "scope": "resource",
+          "default": 30000,
+          "minimum": 100,
+          "maximum": 600000,
+          "description": "%config.timeoutMs%"
+        },
+        "vscpost.eventIdleMs": {
+          "type": "integer",
+          "scope": "resource",
+          "default": 60000,
+          "minimum": 100,
+          "maximum": 600000,
+          "description": "%config.eventIdleMs%"
+        },
+        "vscpost.followRedirects": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": true,
+          "description": "%config.followRedirects%"
+        },
+        "vscpost.maxRedirects": {
+          "type": "integer",
+          "scope": "resource",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 20,
+          "description": "%config.maxRedirects%"
+        },
+        "vscpost.previewBytes": {
+          "type": "integer",
+          "scope": "resource",
+          "default": 1048576,
+          "minimum": 0,
+          "maximum": 1048576,
+          "description": "%config.previewBytes%"
+        },
+        "vscpost.maxResponseMiB": {
+          "type": "integer",
+          "scope": "resource",
+          "default": 256,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "%config.maxResponseMiB%"
+        },
+        "vscpost.environments": {
+          "type": "object",
+          "scope": "resource",
+          "description": "非敏感环境变量。在 profiles 内按环境名配置键值，可用 {{baseUrl}} 引用。密钥请在请求标签页单独设置。",
+          "default": {
+            "schemaVersion": 1,
+            "profiles": {}
+          },
+          "required": [
+            "schemaVersion",
+            "profiles"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "schemaVersion": {
+              "type": "integer",
+              "enum": [
+                1
+              ]
+            },
+            "profiles": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/demo.cjs",
+    "prototype:build": "tsc -p prototype/tsconfig.json && node scripts/build-prototype.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.webview.json && tsc -p tsconfig.test.json",
+    "test": "npm run typecheck && npm run build && node scripts/test-node.cjs",
+    "test:file-host": "npm run build && node scripts/test-file-host.cjs",
+    "test:host": "npm run build && node scripts/test-host.cjs",
+    "bench:download": "npm run build && node .test-dist/bench.cjs",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "1.100.0",
+    "@vscode/test-electron": "3.1.0",
+    "esbuild": "^0.27.0",
+    "playwright-core": "1.56.1",
+    "typescript": "~5.9.3"
+  }
+}

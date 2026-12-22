@@ -1,0 +1,46 @@
+[
+  {
+    "version": "1.100.0",
+    "hostExitCodes": {
+      "default": 0,
+      "trust": 0,
+      "history": 0
+    },
+    "outputChecks": {
+      "default": {
+        "lineCount": 18,
+        "markerHits": 0,
+        "profiles": 1,
+        "processes": 1
+      },
+      "history": {
+        "lineCount": 4,
+        "markerHits": 0,
+        "profiles": 1,
+        "processes": 3
+      }
+    }
+  },
+  {
+    "version": "1.150.0",
+    "hostExitCodes": {
+      "default": 0,
+      "trust": 0,
+      "history": 0
+    },
+    "outputChecks": {
+      "default": {
+        "lineCount": 18,
+        "markerHits": 0,
+        "profiles": 1,
+        "processes": 1
+      },
+      "history": {
+        "lineCount": 4,
+        "markerHits": 0,
+        "profiles": 1,
+        "processes": 3
+      }
+    }
+  }
+]

@@ -1,0 +1,583 @@
+{
+  "date": "2026-12-08",
+  "platform": "win32-x64",
+  "mode": "product-receive",
+  "previewBytes": 0,
+  "sampleIntervalMs": 5,
+  "idleDelayMs": 1000,
+  "memoryUnit": "MiB relative to pre-transfer process snapshot except repeated-series retainedDeltaMiB",
+  "note": "Diagnostic only. RSS/external are process counters, not allocation attribution. No forced GC.",
+  "sameHostSeries": {
+    "repeats": 4,
+    "baselineRssBytes": 215777280,
+    "finalRssBytes": 277266432,
+    "retainedDeltaMiB": 58.64
+  },
+  "samples": [
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 25,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 5,
+        "atEnd": {
+          "rss": 52.79,
+          "heapUsed": 1.7,
+          "arrayBuffers": 0,
+          "external": 50.01
+        },
+        "afterIdle": {
+          "rss": 20.11,
+          "heapUsed": -6.52,
+          "arrayBuffers": 0,
+          "external": 18.47
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": 52.59,
+            "externalMiB": 50.01
+          }
+        ],
+        "decodedChunks": 401,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 52.79,
+          "heapUsed": 1.7,
+          "arrayBuffers": 0,
+          "external": 50.01
+        },
+        "durationMs": 90,
+        "processRssDeltaMiB": 52.79,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 50,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 5,
+        "atEnd": {
+          "rss": 55.34,
+          "heapUsed": -8.68,
+          "arrayBuffers": 0,
+          "external": 57.49
+        },
+        "afterIdle": {
+          "rss": 56.41,
+          "heapUsed": -6.46,
+          "arrayBuffers": 0,
+          "external": 57.85
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": 51.46,
+            "externalMiB": 50.13
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 801,
+            "rssMiB": 55.3,
+            "externalMiB": 57.49
+          }
+        ],
+        "decodedChunks": 801,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 69.84,
+          "heapUsed": 1.67,
+          "arrayBuffers": 0,
+          "external": 68
+        },
+        "durationMs": 171,
+        "processRssDeltaMiB": 69.84,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 100,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 8,
+        "atEnd": {
+          "rss": 30.74,
+          "heapUsed": -7.82,
+          "arrayBuffers": 0,
+          "external": 93.97
+        },
+        "afterIdle": {
+          "rss": 31.08,
+          "heapUsed": -5.88,
+          "arrayBuffers": 0,
+          "external": 30.23
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": 52.34,
+            "externalMiB": 50.13
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 801,
+            "rssMiB": 56.68,
+            "externalMiB": 57.81
+          },
+          {
+            "downloadedBytes": 78643200,
+            "chunkCount": 1201,
+            "rssMiB": 43.83,
+            "externalMiB": 44.1
+          },
+          {
+            "downloadedBytes": 104857600,
+            "chunkCount": 1601,
+            "rssMiB": 40.68,
+            "externalMiB": 93.97
+          }
+        ],
+        "decodedChunks": 1601,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 70.61,
+          "heapUsed": 1.82,
+          "arrayBuffers": 0,
+          "external": 93.97
+        },
+        "durationMs": 383,
+        "processRssDeltaMiB": 70.61,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 200,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 17,
+        "atEnd": {
+          "rss": 52.61,
+          "heapUsed": -6.66,
+          "arrayBuffers": 0,
+          "external": 51.9
+        },
+        "afterIdle": {
+          "rss": 52.68,
+          "heapUsed": -6.37,
+          "arrayBuffers": 0,
+          "external": 51.96
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": 53.18,
+            "externalMiB": 50.17
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 801,
+            "rssMiB": 71.01,
+            "externalMiB": 71.54
+          },
+          {
+            "downloadedBytes": 78643200,
+            "chunkCount": 1201,
+            "rssMiB": 57.13,
+            "externalMiB": 57.54
+          },
+          {
+            "downloadedBytes": 104857600,
+            "chunkCount": 1601,
+            "rssMiB": 43.14,
+            "externalMiB": 43.54
+          },
+          {
+            "downloadedBytes": 131072000,
+            "chunkCount": 2001,
+            "rssMiB": 93.98,
+            "externalMiB": 93.78
+          },
+          {
+            "downloadedBytes": 157286400,
+            "chunkCount": 2401,
+            "rssMiB": 80.18,
+            "externalMiB": 79.84
+          },
+          {
+            "downloadedBytes": 183500800,
+            "chunkCount": 2801,
+            "rssMiB": 66.38,
+            "externalMiB": 65.79
+          },
+          {
+            "downloadedBytes": 209715200,
+            "chunkCount": 3201,
+            "rssMiB": 52.59,
+            "externalMiB": 51.9
+          }
+        ],
+        "decodedChunks": 3201,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 90.35,
+          "heapUsed": 2.01,
+          "arrayBuffers": 0,
+          "external": 101.54
+        },
+        "durationMs": 647,
+        "processRssDeltaMiB": 90.35,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "minimum",
+      "vscode": "1.100.0",
+      "trial": 1,
+      "result": {
+        "node": "20.19.0",
+        "platform": "win32",
+        "downloadedMiB": 100,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 11,
+        "atEnd": {
+          "rss": 26.11,
+          "heapUsed": -1.33,
+          "arrayBuffers": 0,
+          "external": 23.94
+        },
+        "afterIdle": {
+          "rss": 26.13,
+          "heapUsed": -1.28,
+          "arrayBuffers": 0,
+          "external": 23.95
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 402,
+            "rssMiB": 20.14,
+            "externalMiB": 18.06
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 802,
+            "rssMiB": 22,
+            "externalMiB": 20.06
+          },
+          {
+            "downloadedBytes": 78643200,
+            "chunkCount": 1202,
+            "rssMiB": 24.02,
+            "externalMiB": 22.06
+          },
+          {
+            "downloadedBytes": 104857600,
+            "chunkCount": 1602,
+            "rssMiB": 26.09,
+            "externalMiB": 23.94
+          }
+        ],
+        "decodedChunks": 1602,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 30.03,
+          "heapUsed": 0.45,
+          "arrayBuffers": 0,
+          "external": 28.06
+        },
+        "durationMs": 226,
+        "processRssDeltaMiB": 30.03,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "repeatSeries": "same-extension-host-4x100MiB",
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 100,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 11,
+        "atEnd": {
+          "rss": 96.73,
+          "heapUsed": -0.56,
+          "arrayBuffers": 0,
+          "external": 95.4
+        },
+        "afterIdle": {
+          "rss": 96.81,
+          "heapUsed": -0.23,
+          "arrayBuffers": 0,
+          "external": 95.45
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": 52.71,
+            "externalMiB": 50.13
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 801,
+            "rssMiB": 58.73,
+            "externalMiB": 58.98
+          },
+          {
+            "downloadedBytes": 78643200,
+            "chunkCount": 1201,
+            "rssMiB": 45.86,
+            "externalMiB": 45.24
+          },
+          {
+            "downloadedBytes": 104857600,
+            "chunkCount": 1601,
+            "rssMiB": 96.71,
+            "externalMiB": 95.4
+          }
+        ],
+        "decodedChunks": 1601,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 96.73,
+          "heapUsed": 1.83,
+          "arrayBuffers": 0,
+          "external": 99.09
+        },
+        "durationMs": 330,
+        "processRssDeltaMiB": 96.73,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 2,
+      "repeatSeries": "same-extension-host-4x100MiB",
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 100,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 8,
+        "atEnd": {
+          "rss": -54.59,
+          "heapUsed": -2.77,
+          "arrayBuffers": 0,
+          "external": 7.97
+        },
+        "afterIdle": {
+          "rss": -54.59,
+          "heapUsed": -2.77,
+          "arrayBuffers": 0,
+          "external": 7.97
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": -13.68,
+            "externalMiB": -13.91
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 801,
+            "rssMiB": -27.5,
+            "externalMiB": -27.91
+          },
+          {
+            "downloadedBytes": 78643200,
+            "chunkCount": 1201,
+            "rssMiB": -41.5,
+            "externalMiB": -41.91
+          },
+          {
+            "downloadedBytes": 104857600,
+            "chunkCount": 1601,
+            "rssMiB": -54.35,
+            "externalMiB": 7.97
+          }
+        ],
+        "decodedChunks": 1601,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 0,
+          "heapUsed": 0,
+          "arrayBuffers": 0,
+          "external": 7.97
+        },
+        "durationMs": 182,
+        "processRssDeltaMiB": 0,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 3,
+      "repeatSeries": "same-extension-host-4x100MiB",
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 100,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 7,
+        "atEnd": {
+          "rss": 7.86,
+          "heapUsed": 0.1,
+          "arrayBuffers": 0,
+          "external": 8.06
+        },
+        "afterIdle": {
+          "rss": 7.93,
+          "heapUsed": 0.12,
+          "arrayBuffers": 0,
+          "external": 8.06
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": 49.12,
+            "externalMiB": 50
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 801,
+            "rssMiB": 35.18,
+            "externalMiB": 36.06
+          },
+          {
+            "downloadedBytes": 78643200,
+            "chunkCount": 1201,
+            "rssMiB": 21.84,
+            "externalMiB": 22.06
+          },
+          {
+            "downloadedBytes": 104857600,
+            "chunkCount": 1601,
+            "rssMiB": 7.85,
+            "externalMiB": 8.06
+          }
+        ],
+        "decodedChunks": 1601,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 53.47,
+          "heapUsed": 0.87,
+          "arrayBuffers": 0,
+          "external": 53.68
+        },
+        "durationMs": 137,
+        "processRssDeltaMiB": 53.47,
+        "sha256": null
+      }
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 4,
+      "repeatSeries": "same-extension-host-4x100MiB",
+      "result": {
+        "node": "24.22.3",
+        "platform": "win32",
+        "downloadedMiB": 100,
+        "mode": "product-receive",
+        "processKind": "extensionHost",
+        "previewBytes": 0,
+        "observations": 8,
+        "atEnd": {
+          "rss": 8.11,
+          "heapUsed": -0.06,
+          "arrayBuffers": 0,
+          "external": 8.06
+        },
+        "afterIdle": {
+          "rss": 8.18,
+          "heapUsed": -0.05,
+          "arrayBuffers": 0,
+          "external": 8.06
+        },
+        "milestones": [
+          {
+            "downloadedBytes": 26214400,
+            "chunkCount": 401,
+            "rssMiB": 38.79,
+            "externalMiB": 50
+          },
+          {
+            "downloadedBytes": 52428800,
+            "chunkCount": 801,
+            "rssMiB": 36.11,
+            "externalMiB": 36.06
+          },
+          {
+            "downloadedBytes": 78643200,
+            "chunkCount": 1201,
+            "rssMiB": 22.11,
+            "externalMiB": 22.06
+          },
+          {
+            "downloadedBytes": 104857600,
+            "chunkCount": 1601,
+            "rssMiB": 8.11,
+            "externalMiB": 8.06
+          }
+        ],
+        "decodedChunks": 1601,
+        "queues": null,
+        "peakDeltaMiB": {
+          "rss": 46.61,
+          "heapUsed": 0.56,
+          "arrayBuffers": 0,
+          "external": 46.56
+        },
+        "durationMs": 135,
+        "processRssDeltaMiB": 46.61,
+        "sha256": null
+      }
+    }
+  ]
+}

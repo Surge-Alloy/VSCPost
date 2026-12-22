@@ -1,0 +1,304 @@
+[
+  {
+    "version": "1.100.0",
+    "logLinesChecked": 28,
+    "samples": [
+      {
+        "label": "inherit-http",
+        "proxy": 1,
+        "origin": 1,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "inherit-https",
+        "proxy": 1,
+        "origin": 1,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "proxy-502",
+        "proxy": 1,
+        "origin": 0,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "connect-502",
+        "proxy": 1,
+        "origin": 0,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "direct-http",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "direct-https",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "disabled",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 200,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 6,
+        "decodedBytes": 6,
+        "redirects": 0
+      },
+      {
+        "label": "truncated",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 200,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 6,
+        "decodedBytes": 6,
+        "redirects": 0
+      },
+      {
+        "label": "closed",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "error": "connection"
+      },
+      {
+        "label": "cancel",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "error": "cancelled"
+      },
+      {
+        "label": "timeout",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "error": "timeout"
+      },
+      {
+        "label": "partial",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "receivedStatus": 200,
+        "error": "timeout"
+      },
+      {
+        "label": "tls",
+        "proxy": 0,
+        "origin": 0,
+        "mode": "direct",
+        "event": "failed",
+        "error": "tls"
+      },
+      {
+        "label": "inherit-tls",
+        "proxy": 1,
+        "origin": 0,
+        "mode": "inherit",
+        "event": "failed",
+        "error": "tls"
+      }
+    ]
+  },
+  {
+    "version": "1.150.0",
+    "logLinesChecked": 28,
+    "samples": [
+      {
+        "label": "inherit-http",
+        "proxy": 1,
+        "origin": 1,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "inherit-https",
+        "proxy": 1,
+        "origin": 1,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "proxy-502",
+        "proxy": 1,
+        "origin": 0,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "connect-502",
+        "proxy": 1,
+        "origin": 0,
+        "mode": "inherit",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "direct-http",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "direct-https",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 502,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 0,
+        "decodedBytes": 0,
+        "redirects": 0
+      },
+      {
+        "label": "disabled",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 200,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 6,
+        "decodedBytes": 6,
+        "redirects": 0
+      },
+      {
+        "label": "truncated",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "completed",
+        "status": 200,
+        "protocol": "HTTP/1.1",
+        "wireBytes": 6,
+        "decodedBytes": 6,
+        "redirects": 0
+      },
+      {
+        "label": "closed",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "error": "connection"
+      },
+      {
+        "label": "cancel",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "error": "cancelled"
+      },
+      {
+        "label": "timeout",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "error": "timeout"
+      },
+      {
+        "label": "partial",
+        "proxy": 0,
+        "origin": 1,
+        "mode": "direct",
+        "event": "failed",
+        "receivedStatus": 200,
+        "error": "timeout"
+      },
+      {
+        "label": "tls",
+        "proxy": 0,
+        "origin": 0,
+        "mode": "direct",
+        "event": "failed",
+        "error": "tls"
+      },
+      {
+        "label": "inherit-tls",
+        "proxy": 1,
+        "origin": 0,
+        "mode": "inherit",
+        "event": "failed",
+        "error": "tls"
+      }
+    ]
+  }
+]

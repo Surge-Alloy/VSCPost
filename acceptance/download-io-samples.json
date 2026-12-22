@@ -1,0 +1,1226 @@
+{
+  "date": "2026-12-04",
+  "sampleIntervalMs": 5,
+  "idleDelayMs": 1000,
+  "memoryUnit": "MiB relative to pre-transfer process snapshot",
+  "samples": [
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "direct",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 90,
+      "atEnd": {
+        "rss": 46.66,
+        "heapUsed": -5.05,
+        "arrayBuffers": 0,
+        "external": 45.09
+      },
+      "afterIdle": {
+        "rss": 46.74,
+        "heapUsed": -4.77,
+        "arrayBuffers": 0,
+        "external": 45.14
+      },
+      "queues": {
+        "readPeakBytes": 65536,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "readHwm": 16384,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 74.38,
+        "heapUsed": 3.69,
+        "arrayBuffers": 0,
+        "external": 76.53
+      },
+      "durationMs": 491,
+      "processRssDeltaMiB": 74.38,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 2,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "direct",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 79,
+      "atEnd": {
+        "rss": 44.28,
+        "heapUsed": -8.77,
+        "arrayBuffers": 0,
+        "external": 44.41
+      },
+      "afterIdle": {
+        "rss": 44.36,
+        "heapUsed": -8.55,
+        "arrayBuffers": 0,
+        "external": 44.46
+      },
+      "queues": {
+        "readPeakBytes": 65536,
+        "writePeakBytes": 65536,
+        "fileDrains": 1599,
+        "readHwm": 16384,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 70.59,
+        "heapUsed": 1.67,
+        "arrayBuffers": 0,
+        "external": 75.6
+      },
+      "durationMs": 410,
+      "processRssDeltaMiB": 70.59,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 3,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "direct",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 84,
+      "atEnd": {
+        "rss": 46.63,
+        "heapUsed": -6,
+        "arrayBuffers": 0,
+        "external": 45.52
+      },
+      "afterIdle": {
+        "rss": 46.7,
+        "heapUsed": -5.7,
+        "arrayBuffers": 0,
+        "external": 45.58
+      },
+      "queues": {
+        "readPeakBytes": 65536,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "readHwm": 16384,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 74.16,
+        "heapUsed": 3.22,
+        "arrayBuffers": 0,
+        "external": 76.12
+      },
+      "durationMs": 449,
+      "processRssDeltaMiB": 74.16,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 81,
+      "atEnd": {
+        "rss": 51.35,
+        "heapUsed": -8,
+        "arrayBuffers": 0,
+        "external": 47.57
+      },
+      "afterIdle": {
+        "rss": 51.45,
+        "heapUsed": -8.14,
+        "arrayBuffers": 0,
+        "external": 47.63
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 79.13,
+        "heapUsed": 4.65,
+        "arrayBuffers": 0,
+        "external": 80.06
+      },
+      "durationMs": 429,
+      "processRssDeltaMiB": 79.13,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 2,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 84,
+      "atEnd": {
+        "rss": 46.57,
+        "heapUsed": -7.17,
+        "arrayBuffers": 0,
+        "external": 45.27
+      },
+      "afterIdle": {
+        "rss": 46.66,
+        "heapUsed": -7.19,
+        "arrayBuffers": 0,
+        "external": 45.33
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 75.06,
+        "heapUsed": 3.08,
+        "arrayBuffers": 0,
+        "external": 79.21
+      },
+      "durationMs": 441,
+      "processRssDeltaMiB": 75.06,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 3,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 83,
+      "atEnd": {
+        "rss": 37.13,
+        "heapUsed": -7.34,
+        "arrayBuffers": 0,
+        "external": 35.49
+      },
+      "afterIdle": {
+        "rss": 37.22,
+        "heapUsed": -7.24,
+        "arrayBuffers": 0,
+        "external": 35.55
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 72.17,
+        "heapUsed": 5.04,
+        "arrayBuffers": 0,
+        "external": 74.82
+      },
+      "durationMs": 451,
+      "processRssDeltaMiB": 72.17,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product-receive",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 93.5,
+        "heapUsed": -10.3,
+        "arrayBuffers": 0,
+        "external": 93.45
+      },
+      "afterIdle": {
+        "rss": 94.87,
+        "heapUsed": -6.59,
+        "arrayBuffers": 0,
+        "external": 94.03
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 97.41,
+        "heapUsed": 1.71,
+        "arrayBuffers": 0,
+        "external": 97.45
+      },
+      "durationMs": 195,
+      "processRssDeltaMiB": 97.41,
+      "sha256": null
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 2,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product-receive",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 9,
+      "atEnd": {
+        "rss": 82.82,
+        "heapUsed": -9.66,
+        "arrayBuffers": 0,
+        "external": 82.4
+      },
+      "afterIdle": {
+        "rss": 84.13,
+        "heapUsed": -5.97,
+        "arrayBuffers": 0,
+        "external": 82.97
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 86.64,
+        "heapUsed": 1.75,
+        "arrayBuffers": 0,
+        "external": 86.33
+      },
+      "durationMs": 228,
+      "processRssDeltaMiB": 86.64,
+      "sha256": null
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 3,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product-receive",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 14,
+      "atEnd": {
+        "rss": 36.18,
+        "heapUsed": -8.82,
+        "arrayBuffers": 0,
+        "external": 36.79
+      },
+      "afterIdle": {
+        "rss": 37.05,
+        "heapUsed": -5.07,
+        "arrayBuffers": 0,
+        "external": 37.37
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 66.08,
+        "heapUsed": 1.48,
+        "arrayBuffers": 0,
+        "external": 66.77
+      },
+      "durationMs": 242,
+      "processRssDeltaMiB": 66.08,
+      "sha256": null
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "receive",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 7.81,
+        "heapUsed": -0.05,
+        "arrayBuffers": 0,
+        "external": 8.05
+      },
+      "afterIdle": {
+        "rss": 7.81,
+        "heapUsed": -0.04,
+        "arrayBuffers": 0,
+        "external": 8.05
+      },
+      "queues": {
+        "readPeakBytes": 0,
+        "writePeakBytes": null,
+        "fileDrains": null,
+        "readHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 47.75,
+        "heapUsed": 0.8,
+        "arrayBuffers": 0,
+        "external": 48.05
+      },
+      "durationMs": 237,
+      "processRssDeltaMiB": 47.75,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 2,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "receive",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 61.6,
+        "heapUsed": -10.41,
+        "arrayBuffers": 0,
+        "external": 82.68
+      },
+      "afterIdle": {
+        "rss": 21.83,
+        "heapUsed": -10.06,
+        "arrayBuffers": 0,
+        "external": 18.7
+      },
+      "queues": {
+        "readPeakBytes": 0,
+        "writePeakBytes": null,
+        "fileDrains": null,
+        "readHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 71.57,
+        "heapUsed": 2.94,
+        "arrayBuffers": 0,
+        "external": 82.68
+      },
+      "durationMs": 365,
+      "processRssDeltaMiB": 71.57,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 3,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "receive",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 8,
+      "atEnd": {
+        "rss": 94.36,
+        "heapUsed": -5.43,
+        "arrayBuffers": 0,
+        "external": 94.18
+      },
+      "afterIdle": {
+        "rss": 94.58,
+        "heapUsed": -4.81,
+        "arrayBuffers": 0,
+        "external": 94.29
+      },
+      "queues": {
+        "readPeakBytes": 0,
+        "writePeakBytes": null,
+        "fileDrains": null,
+        "readHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 94.36,
+        "heapUsed": 1.91,
+        "arrayBuffers": 0,
+        "external": 97.93
+      },
+      "durationMs": 293,
+      "processRssDeltaMiB": 94.36,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 1,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "write",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 30,
+      "atEnd": {
+        "rss": 2.19,
+        "heapUsed": 5.04,
+        "arrayBuffers": 0,
+        "external": 0.28
+      },
+      "afterIdle": {
+        "rss": 2.27,
+        "heapUsed": 5.36,
+        "arrayBuffers": 0,
+        "external": 0.34
+      },
+      "queues": {
+        "readPeakBytes": null,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 2.19,
+        "heapUsed": 5.04,
+        "arrayBuffers": 0,
+        "external": 0.28
+      },
+      "durationMs": 155,
+      "processRssDeltaMiB": 2.19,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 2,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "write",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 30,
+      "atEnd": {
+        "rss": 2.43,
+        "heapUsed": -8.34,
+        "arrayBuffers": 0,
+        "external": -1.72
+      },
+      "afterIdle": {
+        "rss": 0.97,
+        "heapUsed": -6.22,
+        "arrayBuffers": 0,
+        "external": -1.38
+      },
+      "queues": {
+        "readPeakBytes": null,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 3.41,
+        "heapUsed": 2.23,
+        "arrayBuffers": 0,
+        "external": 0.02
+      },
+      "durationMs": 147,
+      "processRssDeltaMiB": 3.41,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "stable",
+      "vscode": "1.149.0",
+      "trial": 3,
+      "node": "24.22.3",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "write",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 22,
+      "atEnd": {
+        "rss": 3.11,
+        "heapUsed": -8.37,
+        "arrayBuffers": 0,
+        "external": 0
+      },
+      "afterIdle": {
+        "rss": 3.99,
+        "heapUsed": -4.78,
+        "arrayBuffers": 0,
+        "external": -0.9
+      },
+      "queues": {
+        "readPeakBytes": null,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 4.61,
+        "heapUsed": 2.98,
+        "arrayBuffers": 0,
+        "external": 0
+      },
+      "durationMs": 110,
+      "processRssDeltaMiB": 4.61,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 1,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "direct",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 63,
+      "atEnd": {
+        "rss": 32.68,
+        "heapUsed": 2.24,
+        "arrayBuffers": 25.04,
+        "external": 25.09
+      },
+      "afterIdle": {
+        "rss": 32.7,
+        "heapUsed": 2.24,
+        "arrayBuffers": 25.04,
+        "external": 25.09
+      },
+      "queues": {
+        "readPeakBytes": 65536,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "readHwm": 16384,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 32.68,
+        "heapUsed": 2.25,
+        "arrayBuffers": 25.23,
+        "external": 26.91
+      },
+      "durationMs": 320,
+      "processRssDeltaMiB": 32.68,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 2,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "direct",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 62,
+      "atEnd": {
+        "rss": 33.21,
+        "heapUsed": 2.27,
+        "arrayBuffers": 25.66,
+        "external": 25.72
+      },
+      "afterIdle": {
+        "rss": 33.23,
+        "heapUsed": 2.28,
+        "arrayBuffers": 25.66,
+        "external": 25.72
+      },
+      "queues": {
+        "readPeakBytes": 65536,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "readHwm": 16384,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 33.21,
+        "heapUsed": 2.68,
+        "arrayBuffers": 25.66,
+        "external": 26.91
+      },
+      "durationMs": 311,
+      "processRssDeltaMiB": 33.21,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 3,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "direct",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 60,
+      "atEnd": {
+        "rss": 33.33,
+        "heapUsed": 2.26,
+        "arrayBuffers": 25.54,
+        "external": 25.6
+      },
+      "afterIdle": {
+        "rss": 33.34,
+        "heapUsed": 2.27,
+        "arrayBuffers": 25.54,
+        "external": 25.6
+      },
+      "queues": {
+        "readPeakBytes": 65536,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "readHwm": 16384,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 33.33,
+        "heapUsed": 2.26,
+        "arrayBuffers": 25.54,
+        "external": 26.16
+      },
+      "durationMs": 303,
+      "processRssDeltaMiB": 33.33,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 1,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 52,
+      "atEnd": {
+        "rss": 8.62,
+        "heapUsed": 0.41,
+        "arrayBuffers": 0.13,
+        "external": 0.18
+      },
+      "afterIdle": {
+        "rss": 8.64,
+        "heapUsed": 0.42,
+        "arrayBuffers": 0.13,
+        "external": 0.18
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 36.11,
+        "heapUsed": 2.43,
+        "arrayBuffers": 27.48,
+        "external": 28.79
+      },
+      "durationMs": 265,
+      "processRssDeltaMiB": 36.11,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 2,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 52,
+      "atEnd": {
+        "rss": 8.7,
+        "heapUsed": 0.41,
+        "arrayBuffers": 0.13,
+        "external": 0.18
+      },
+      "afterIdle": {
+        "rss": 8.72,
+        "heapUsed": 0.42,
+        "arrayBuffers": 0.13,
+        "external": 0.18
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 35.57,
+        "heapUsed": 2.86,
+        "arrayBuffers": 26.85,
+        "external": 29.79
+      },
+      "durationMs": 264,
+      "processRssDeltaMiB": 35.57,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 3,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 50,
+      "atEnd": {
+        "rss": 8.31,
+        "heapUsed": 0.42,
+        "arrayBuffers": 0.13,
+        "external": 0.18
+      },
+      "afterIdle": {
+        "rss": 8.33,
+        "heapUsed": 0.43,
+        "arrayBuffers": 0.13,
+        "external": 0.18
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 35.66,
+        "heapUsed": 2.41,
+        "arrayBuffers": 27.1,
+        "external": 29.66
+      },
+      "durationMs": 260,
+      "processRssDeltaMiB": 35.66,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 1,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product-receive",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 75.29,
+        "heapUsed": 1.76,
+        "arrayBuffers": 67.38,
+        "external": 67.42
+      },
+      "afterIdle": {
+        "rss": 75.32,
+        "heapUsed": 1.79,
+        "arrayBuffers": 67.38,
+        "external": 67.42
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 81.11,
+        "heapUsed": 1.99,
+        "arrayBuffers": 76.12,
+        "external": 76.17
+      },
+      "durationMs": 195,
+      "processRssDeltaMiB": 81.11,
+      "sha256": null
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 2,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product-receive",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 75.92,
+        "heapUsed": 1.77,
+        "arrayBuffers": 68,
+        "external": 68.04
+      },
+      "afterIdle": {
+        "rss": 75.95,
+        "heapUsed": 1.79,
+        "arrayBuffers": 68,
+        "external": 68.04
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 81.01,
+        "heapUsed": 1.99,
+        "arrayBuffers": 76.12,
+        "external": 76.17
+      },
+      "durationMs": 204,
+      "processRssDeltaMiB": 81.01,
+      "sha256": null
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 3,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product-receive",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 75.44,
+        "heapUsed": 1.76,
+        "arrayBuffers": 67.75,
+        "external": 67.79
+      },
+      "afterIdle": {
+        "rss": 75.47,
+        "heapUsed": 1.79,
+        "arrayBuffers": 67.75,
+        "external": 67.79
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 80.86,
+        "heapUsed": 1.99,
+        "arrayBuffers": 76.12,
+        "external": 76.17
+      },
+      "durationMs": 212,
+      "processRssDeltaMiB": 80.86,
+      "sha256": null
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 1,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "receive",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 9,
+      "atEnd": {
+        "rss": 74.92,
+        "heapUsed": 1.22,
+        "arrayBuffers": 68.44,
+        "external": 68.48
+      },
+      "afterIdle": {
+        "rss": 75.09,
+        "heapUsed": 1.07,
+        "arrayBuffers": 68.44,
+        "external": 68.48
+      },
+      "queues": {
+        "readPeakBytes": 0,
+        "writePeakBytes": null,
+        "fileDrains": null,
+        "readHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 89.09,
+        "heapUsed": 1.31,
+        "arrayBuffers": 85.37,
+        "external": 85.42
+      },
+      "durationMs": 261,
+      "processRssDeltaMiB": 89.09,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 2,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "receive",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 73.87,
+        "heapUsed": 1.06,
+        "arrayBuffers": 67.75,
+        "external": 67.79
+      },
+      "afterIdle": {
+        "rss": 73.96,
+        "heapUsed": 1.07,
+        "arrayBuffers": 67.75,
+        "external": 67.79
+      },
+      "queues": {
+        "readPeakBytes": 0,
+        "writePeakBytes": null,
+        "fileDrains": null,
+        "readHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 79.52,
+        "heapUsed": 2.39,
+        "arrayBuffers": 76.12,
+        "external": 76.17
+      },
+      "durationMs": 244,
+      "processRssDeltaMiB": 79.52,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 3,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "receive",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 7,
+      "atEnd": {
+        "rss": 74.48,
+        "heapUsed": 1.05,
+        "arrayBuffers": 67.75,
+        "external": 67.79
+      },
+      "afterIdle": {
+        "rss": 74.56,
+        "heapUsed": 1.07,
+        "arrayBuffers": 67.75,
+        "external": 67.79
+      },
+      "queues": {
+        "readPeakBytes": 0,
+        "writePeakBytes": null,
+        "fileDrains": null,
+        "readHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 79.89,
+        "heapUsed": 2.39,
+        "arrayBuffers": 76.12,
+        "external": 76.17
+      },
+      "durationMs": 247,
+      "processRssDeltaMiB": 79.89,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 1,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "write",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 18,
+      "atEnd": {
+        "rss": 3.68,
+        "heapUsed": 1.19,
+        "arrayBuffers": 0.03,
+        "external": 0.09
+      },
+      "afterIdle": {
+        "rss": 3.7,
+        "heapUsed": 1.19,
+        "arrayBuffers": 0.03,
+        "external": 0.09
+      },
+      "queues": {
+        "readPeakBytes": null,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 3.68,
+        "heapUsed": 1.84,
+        "arrayBuffers": 0.07,
+        "external": 0.12
+      },
+      "durationMs": 88,
+      "processRssDeltaMiB": 3.68,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 2,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "write",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 19,
+      "atEnd": {
+        "rss": 3.2,
+        "heapUsed": 1.2,
+        "arrayBuffers": 0.03,
+        "external": 0.09
+      },
+      "afterIdle": {
+        "rss": 3.21,
+        "heapUsed": 1.2,
+        "arrayBuffers": 0.03,
+        "external": 0.09
+      },
+      "queues": {
+        "readPeakBytes": null,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 3.2,
+        "heapUsed": 1.87,
+        "arrayBuffers": 0.07,
+        "external": 0.12
+      },
+      "durationMs": 92,
+      "processRssDeltaMiB": 3.2,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "node",
+      "vscode": null,
+      "trial": 3,
+      "node": "24.14.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "write",
+      "processKind": "node",
+      "previewBytes": 0,
+      "observations": 17,
+      "atEnd": {
+        "rss": 3.21,
+        "heapUsed": 1.15,
+        "arrayBuffers": 0.03,
+        "external": 0.09
+      },
+      "afterIdle": {
+        "rss": 3.22,
+        "heapUsed": 1.15,
+        "arrayBuffers": 0.03,
+        "external": 0.09
+      },
+      "queues": {
+        "readPeakBytes": null,
+        "writePeakBytes": 65536,
+        "fileDrains": 1600,
+        "writeHwm": 16384
+      },
+      "peakDeltaMiB": {
+        "rss": 3.21,
+        "heapUsed": 1.82,
+        "arrayBuffers": 0.07,
+        "external": 0.12
+      },
+      "durationMs": 84,
+      "processRssDeltaMiB": 3.21,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "minimum",
+      "vscode": "1.100.0",
+      "trial": 1,
+      "node": "20.19.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 51,
+      "atEnd": {
+        "rss": 13.39,
+        "heapUsed": -0.62,
+        "arrayBuffers": 0,
+        "external": 11
+      },
+      "afterIdle": {
+        "rss": 13.41,
+        "heapUsed": -0.57,
+        "arrayBuffers": 0,
+        "external": 11
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 25.99,
+        "heapUsed": 1.08,
+        "arrayBuffers": 0,
+        "external": 25.08
+      },
+      "durationMs": 268,
+      "processRssDeltaMiB": 25.99,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "minimum",
+      "vscode": "1.100.0",
+      "trial": 2,
+      "node": "20.19.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 53,
+      "atEnd": {
+        "rss": 19.51,
+        "heapUsed": -1.49,
+        "arrayBuffers": 0,
+        "external": 18.89
+      },
+      "afterIdle": {
+        "rss": 20.07,
+        "heapUsed": -0.32,
+        "arrayBuffers": 0,
+        "external": 19.06
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 23.89,
+        "heapUsed": 1.47,
+        "arrayBuffers": 0,
+        "external": 23.46
+      },
+      "durationMs": 270,
+      "processRssDeltaMiB": 23.89,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "cohort": "minimum",
+      "vscode": "1.100.0",
+      "trial": 3,
+      "node": "20.19.0",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "mode": "product",
+      "processKind": "extensionHost",
+      "previewBytes": 0,
+      "observations": 53,
+      "atEnd": {
+        "rss": 19.48,
+        "heapUsed": -1.48,
+        "arrayBuffers": 0,
+        "external": 18.9
+      },
+      "afterIdle": {
+        "rss": 20.09,
+        "heapUsed": -0.29,
+        "arrayBuffers": 0,
+        "external": 19.07
+      },
+      "queues": null,
+      "peakDeltaMiB": {
+        "rss": 22.86,
+        "heapUsed": 1.4,
+        "arrayBuffers": 0,
+        "external": 24.22
+      },
+      "durationMs": 270,
+      "processRssDeltaMiB": 22.86,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "beforeUi": [
+    {
+      "cold": true,
+      "firstTabMs": 374,
+      "responseMs": 43
+    },
+    {
+      "cold": true,
+      "firstTabMs": 365,
+      "responseMs": 48
+    },
+    {
+      "cold": true,
+      "firstTabMs": 425,
+      "responseMs": 83
+    },
+    {
+      "cold": true,
+      "firstTabMs": 423,
+      "responseMs": 62
+    },
+    {
+      "cold": true,
+      "firstTabMs": 427,
+      "responseMs": 78
+    },
+    {
+      "cold": true,
+      "firstTabMs": 319,
+      "responseMs": 44
+    },
+    {
+      "cold": true,
+      "firstTabMs": 475,
+      "responseMs": 86
+    },
+    {
+      "cold": true,
+      "firstTabMs": 387,
+      "responseMs": 61
+    },
+    {
+      "cold": true,
+      "firstTabMs": 498,
+      "responseMs": 53
+    },
+    {
+      "cold": true,
+      "firstTabMs": 416,
+      "responseMs": 49
+    },
+    {
+      "cold": true,
+      "firstTabMs": 441,
+      "responseMs": 42
+    },
+    {
+      "cold": true,
+      "firstTabMs": 436,
+      "responseMs": 114
+    },
+    {
+      "cold": true,
+      "firstTabMs": 406,
+      "responseMs": 90
+    },
+    {
+      "cold": true,
+      "firstTabMs": 692,
+      "responseMs": 65
+    },
+    {
+      "cold": true,
+      "firstTabMs": 407,
+      "responseMs": 46
+    },
+    {
+      "cold": true,
+      "firstTabMs": 503,
+      "responseMs": 85
+    },
+    {
+      "cold": true,
+      "firstTabMs": 403,
+      "responseMs": 43
+    },
+    {
+      "cold": true,
+      "firstTabMs": 455,
+      "responseMs": 67
+    },
+    {
+      "cold": true,
+      "firstTabMs": 405,
+      "responseMs": 49
+    },
+    {
+      "cold": true,
+      "firstTabMs": 613,
+      "responseMs": 59
+    },
+    {
+      "cold": true,
+      "firstTabMs": 366,
+      "responseMs": 56
+    },
+    {
+      "cold": true,
+      "firstTabMs": 397,
+      "responseMs": 49
+    },
+    {
+      "cold": true,
+      "firstTabMs": 649,
+      "responseMs": 46
+    },
+    {
+      "cold": true,
+      "firstTabMs": 437,
+      "responseMs": 123
+    },
+    {
+      "cold": true,
+      "firstTabMs": 465,
+      "responseMs": 39
+    },
+    {
+      "cold": true,
+      "firstTabMs": 426,
+      "responseMs": 49
+    },
+    {
+      "cold": true,
+      "firstTabMs": 334,
+      "responseMs": 98
+    },
+    {
+      "cold": true,
+      "firstTabMs": 545,
+      "responseMs": 86
+    },
+    {
+      "cold": true,
+      "firstTabMs": 423,
+      "responseMs": 42
+    },
+    {
+      "cold": true,
+      "firstTabMs": 463,
+      "responseMs": 54
+    }
+  ],
+  "finalUi": [
+    {
+      "cold": true,
+      "firstTabMs": 384,
+      "responseMs": 50,
+      "loopbackMs": 55
+    },
+    {
+      "cold": true,
+      "firstTabMs": 322,
+      "responseMs": 38,
+      "loopbackMs": 43
+    },
+    {
+      "cold": true,
+      "firstTabMs": 420,
+      "responseMs": 114,
+      "loopbackMs": 119
+    },
+    {
+      "cold": true,
+      "firstTabMs": 436,
+      "responseMs": 89,
+      "loopbackMs": 95
+    },
+    {
+      "cold": true,
+      "firstTabMs": 459,
+      "responseMs": 47,
+      "loopbackMs": 54
+    },
+    {
+      "cold": true,
+      "firstTabMs": 463,
+      "responseMs": 123,
+      "loopbackMs": 128
+    },
+    {
+      "cold": true,
+      "firstTabMs": 417,
+      "responseMs": 121,
+      "loopbackMs": 127
+    },
+    {
+      "cold": true,
+      "firstTabMs": 389,
+      "responseMs": 114,
+      "loopbackMs": 120
+    },
+    {
+      "cold": true,
+      "firstTabMs": 433,
+      "responseMs": 82,
+      "loopbackMs": 89
+    },
+    {
+      "cold": true,
+      "firstTabMs": 474,
+      "responseMs": 49,
+      "loopbackMs": 55
+    },
+    {
+      "cold": true,
+      "firstTabMs": 290,
+      "responseMs": 35,
+      "loopbackMs": 39
+    },
+    {
+      "cold": true,
+      "firstTabMs": 507,
+      "responseMs": 86,
+      "loopbackMs": 94
+    },
+    {
+      "cold": true,
+      "firstTabMs": 655,
+      "responseMs": 55,
+      "loopbackMs": 65
+    },
+    {
+      "cold": true,
+      "firstTabMs": 434,
+      "responseMs": 129,
+      "loopbackMs": 138
+    },
+    {
+      "cold": true,
+      "firstTabMs": 433,
+      "responseMs": 48,
+      "loopbackMs": 53
+    },
+    {
+      "cold": true,
+      "firstTabMs": 406,
+      "responseMs": 53,
+      "loopbackMs": 57
+    },
+    {
+      "cold": true,
+      "firstTabMs": 508,
+      "responseMs": 54,
+      "loopbackMs": 61
+    },
+    {
+      "cold": true,
+      "firstTabMs": 655,
+      "responseMs": 60,
+      "loopbackMs": 69
+    },
+    {
+      "cold": true,
+      "firstTabMs": 595,
+      "responseMs": 68,
+      "loopbackMs": 75
+    },
+    {
+      "cold": true,
+      "firstTabMs": 372,
+      "responseMs": 111,
+      "loopbackMs": 116
+    },
+    {
+      "cold": true,
+      "firstTabMs": 527,
+      "responseMs": 49,
+      "loopbackMs": 56
+    },
+    {
+      "cold": true,
+      "firstTabMs": 607,
+      "responseMs": 120,
+      "loopbackMs": 128
+    },
+    {
+      "cold": true,
+      "firstTabMs": 582,
+      "responseMs": 67,
+      "loopbackMs": 74
+    },
+    {
+      "cold": true,
+      "firstTabMs": 560,
+      "responseMs": 35,
+      "loopbackMs": 40
+    },
+    {
+      "cold": true,
+      "firstTabMs": 560,
+      "responseMs": 123,
+      "loopbackMs": 132
+    },
+    {
+      "cold": true,
+      "firstTabMs": 451,
+      "responseMs": 45,
+      "loopbackMs": 50
+    },
+    {
+      "cold": true,
+      "firstTabMs": 542,
+      "responseMs": 71,
+      "loopbackMs": 76
+    },
+    {
+      "cold": true,
+      "firstTabMs": 474,
+      "responseMs": 116,
+      "loopbackMs": 122
+    },
+    {
+      "cold": true,
+      "firstTabMs": 508,
+      "responseMs": 50,
+      "loopbackMs": 55
+    },
+    {
+      "cold": true,
+      "firstTabMs": 508,
+      "responseMs": 83,
+      "loopbackMs": 88
+    }
+  ],
+  "hostDownloads": [
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 465,
+      "processRssDeltaMiB": 73.53,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 499,
+      "processRssDeltaMiB": 75.41,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 513,
+      "processRssDeltaMiB": 74.14,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 474,
+      "processRssDeltaMiB": 75.84,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 444,
+      "processRssDeltaMiB": 74.74,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 410,
+      "processRssDeltaMiB": 76.25,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 406,
+      "processRssDeltaMiB": 77.03,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 479,
+      "processRssDeltaMiB": 76.03,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 391,
+      "processRssDeltaMiB": 76.66,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 483,
+      "processRssDeltaMiB": 74.69,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 433,
+      "processRssDeltaMiB": 76.27,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 464,
+      "processRssDeltaMiB": 75.8,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 444,
+      "processRssDeltaMiB": 73.43,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 455,
+      "processRssDeltaMiB": 78.02,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 485,
+      "processRssDeltaMiB": 76.1,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 405,
+      "processRssDeltaMiB": 75.78,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 419,
+      "processRssDeltaMiB": 75.98,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 452,
+      "processRssDeltaMiB": 79.79,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 446,
+      "processRssDeltaMiB": 76.78,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 438,
+      "processRssDeltaMiB": 74.3,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 488,
+      "processRssDeltaMiB": 74.41,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 488,
+      "processRssDeltaMiB": 68.89,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 438,
+      "processRssDeltaMiB": 75,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 441,
+      "processRssDeltaMiB": 74.46,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 473,
+      "processRssDeltaMiB": 70.93,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 363,
+      "processRssDeltaMiB": 71.58,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 377,
+      "processRssDeltaMiB": 76.97,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 481,
+      "processRssDeltaMiB": 76.42,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 401,
+      "processRssDeltaMiB": 71.52,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    },
+    {
+      "node": "24.22.1",
+      "platform": "win32",
+      "downloadedMiB": 100,
+      "durationMs": 417,
+      "processRssDeltaMiB": 76.89,
+      "sha256": "412f60e4a630f1d60653186ad3d80f2a04e0e1ff779c21f46bf176e304c5a260"
+    }
+  ],
+  "vsixBytes": 47359,
+  "vsixSha256": "6e0067b785fbb66d2658799e02c0dc80865b48de71f902f378fd43e9a01743da"
+}

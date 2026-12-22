@@ -1,0 +1,2 @@
+#decode-tip { position: fixed; box-sizing: border-box; overflow-wrap: anywhere; z-index: 3; max-width: min(34em, 90vw); max-height: 40vh; overflow: auto; pointer-events: none; padding: 8px; color: var(--vscode-editorHoverWidget-foreground); background: var(--vscode-editorHoverWidget-background); border: 1px solid var(--vscode-editorHoverWidget-border,var(--vscode-contrastBorder)); }
+#decode-tip pre { white-space: pre-wrap; margin: 0; font-family: var(--vscode-editor-font-family); background: transparent; padding: 4px 0; }

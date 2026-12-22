@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; }
+body { margin: 0; padding: 8px 10px; font: var(--vscode-font-weight) var(--vscode-font-size) var(--vscode-font-family); color: var(--vscode-sideBar-foreground,var(--vscode-foreground)); background: var(--vscode-sideBar-background); }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; box-sizing: border-box; min-width: 0; }
+button { cursor: pointer; background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 3px 6px; }
+button:hover:enabled { background: var(--vscode-toolbar-hoverBackground); }
+button:disabled { opacity: .6; cursor: default; }
+button.primary { color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+button.primary:hover:enabled { background: var(--vscode-button-hoverBackground); }
+:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
+.shelf-tools, .buttons, #hint { display: flex; align-items: center; gap: 4px; }
+.shelf-tools, #hint { justify-content: space-between; }
+.shelf-tools span, #hint, #status, .empty { font-size: .94em; color: var(--vscode-descriptionForeground); }
+.shelf-tools span { min-width: 0; overflow-wrap: anywhere; }
+#hint { align-items: start; margin: 6px 0; }
+#status:empty { display: none; }
+#status.error, [data-confirm] { color: var(--vscode-errorForeground); }
+details { margin: 6px 0; }
+details > summary { cursor: pointer; padding: 4px 0; }
+details > summary small { color: var(--vscode-descriptionForeground); }
+input, textarea { display: block; width: 100%; padding: 5px; margin: 5px 0; background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border,var(--vscode-contrastBorder,transparent)); }
+textarea { font-family: var(--vscode-editor-font-family); resize: vertical; }
+article { padding: 6px 0; border-top: 1px solid var(--vscode-sideBarSectionHeader-border,var(--vscode-contrastBorder,transparent)); }
+.preview { min-width: 0; }
+.preview input { padding: 3px 1px; background: transparent; border-color: transparent; color: inherit; font-weight: 600; margin: 0; text-overflow: ellipsis; }
+.preview textarea { margin: 0; border-color: transparent; color: inherit; background: transparent; white-space: pre; padding: 3px 1px; overflow: hidden; resize: none; line-height: 1.45; cursor: context-menu; }
+.buttons { justify-content: flex-end; }
+article .buttons { font-size: .94em; }
+#clear { margin-top: 6px; }
