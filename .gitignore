@@ -8,3 +8,9 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Internal local dev/AI planning docs
+AGENTS.md
+VSCPost-*.md
+开发记录.md
+
+

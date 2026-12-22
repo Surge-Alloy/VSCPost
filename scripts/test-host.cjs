@@ -32,7 +32,7 @@ if (process.env.VSCPOST_TRUST_TEST === '1') {
   mkdirSync(resolve(profile, 'User'));
   require('node:fs').writeFileSync(resolve(profile, 'User/settings.json'), JSON.stringify({'security.workspace.trust.startupPrompt': 'never', 'workbench.startupEditor': 'none'}));
   await new Promise((done, fail) => {
-    const child = spawn(executable, [workspace, '--new-window', '--locale=en', '--disable-extensions', '--disable-gpu', '--skip-welcome', '--skip-release-notes', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1', `--user-data-dir=${profile}`, `--extensions-dir=${resolve(profile, 'extensions')}`, `--extensionDevelopmentPath=${resolve(__dirname,'..')}`, `--extensionTestsPath=${resolve(__dirname,'../.test-dist/host.cjs')}`], {windowsHide: true, env: {...process.env, VSCPOST_TEST_PROFILE: profile}});
+    const child = spawn(executable, [workspace, '--new-window', ...(process.platform === 'linux' ? ['--no-sandbox'] : []), '--locale=en', '--disable-extensions', '--disable-gpu', '--skip-welcome', '--skip-release-notes', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1', `--user-data-dir=${profile}`, `--extensions-dir=${resolve(profile, 'extensions')}`, `--extensionDevelopmentPath=${resolve(__dirname,'..')}`, `--extensionTestsPath=${resolve(__dirname,'../.test-dist/host.cjs')}`], {windowsHide: true, env: {...process.env, VSCPOST_TEST_PROFILE: profile}});
     child.stdout.pipe(logStream ?? process.stdout, {end:false}); child.stderr.pipe(logStream ?? process.stderr,{end:false});
     child.once('error',fail); child.once('exit',code=>code===0 ? done() : fail(new Error(`Host exit ${code}`)));
   });
@@ -51,7 +51,7 @@ if (historyTest || process.env.VSCPOST_PAD_TEST === '1') {
   for (const phase of ['first', 'reopen', 'deleted']) {
     const marker = resolve(driver, phase + '.txt');
     await new Promise((done, fail) => {
-      const child = spawn(executable, [workspace, '--new-window', '--disable-workspace-trust', '--disable-extensions',
+      const child = spawn(executable, [workspace, '--new-window', ...(process.platform === 'linux' ? ['--no-sandbox'] : []), '--disable-workspace-trust', '--disable-extensions',
         '--disable-gpu', '--skip-welcome', '--skip-release-notes', '--disable-updates', '--disable-telemetry',
         '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1', `--user-data-dir=${profile}`,
         `--extensions-dir=${resolve(profile, 'extensions')}`, `--extensionDevelopmentPath=${resolve(__dirname, '..')}`,
