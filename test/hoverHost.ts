@@ -510,7 +510,7 @@ export async function verifyHover(port: string): Promise<void> {
         await run(`const field=${bodyBox};field.focus();field.setSelectionRange(0,0)`);
         await page.keyboard.insertText('X');
         await until(`return ${bodyBox}.value.startsWith('X中文')`);
-        await page.keyboard.press('Control+z');
+        await page.keyboard.press(process.platform === 'darwin' ? 'Meta+z' : 'Control+z');
         await until(`return ${bodyBox}.value===${JSON.stringify(mixed.replace(/\r\n?/g, '\n'))}`);
         assert.deepEqual(await run("return [...doc.querySelectorAll('#request-body .line-ending-marker')].map(node=>node.dataset.label)"), ['\\r\\n','\\r','\\n']);
       } else {
