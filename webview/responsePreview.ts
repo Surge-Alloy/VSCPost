@@ -6,7 +6,7 @@ export function bindResponsePreview() {
   const status = document.getElementById('render-status');
   const open = document.getElementById('try-render');
   const close = document.getElementById('close-render');
-  if (!(panel instanceof HTMLDetailsElement) || !status || !(open instanceof HTMLButtonElement) || !(close instanceof HTMLButtonElement)) {
+  if (!panel || !status || !(open instanceof HTMLButtonElement) || !(close instanceof HTMLButtonElement)) {
     throw new Error('Missing response preview controls');
   }
   const nonce = document.currentScript instanceof HTMLScriptElement ? document.currentScript.nonce : '';
@@ -34,10 +34,11 @@ export function bindResponsePreview() {
   };
   close.onclick = () => {clear(); open.focus();};
   return {
-    reset(): void {plan = undefined; clear(); panel.hidden = true; status.textContent = '';},
-    prepare(input: RenderInput): void {
+    reset(): void {plan = undefined; clear(); open.disabled = true; status.textContent = '';},
+    prepare(input: RenderInput): RenderPlan {
       plan = estimateRender(input); clear(); status.textContent = plan.reason;
-      panel.hidden = false; panel.open = true; open.disabled = !plan.allowed;
+      open.disabled = !plan.allowed;
+      return plan;
     },
   };
 }

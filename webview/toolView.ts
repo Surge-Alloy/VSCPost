@@ -46,7 +46,6 @@ function catalog(plugin: RegisteredCodec, settings: ToolPreferences): HTMLLIElem
 /** All conversions and clipboard actions stay in this Webview. Only settings enter from the host. */
 export function bindTools(registry: CodecRegistry): (settings: ToolPreferences, highlights?: HighlightPreferences) => void {
   const codecs = control('div', 'codec');
-  const editorPanel = control('details', 'tool-editor-panel');
   const toolSummary = control('small', 'tool-summary');
   const resultSummary = control('small', 'tool-result-summary');
   const operations = control('div', 'operation');
@@ -163,9 +162,8 @@ export function bindTools(registry: CodecRegistry): (settings: ToolPreferences, 
     selected = plugin;
     const editor = control('div', 'tool-editor');
     editor.hidden = !plugin;
-    editorPanel.hidden = !plugin;
-    editorPanel.open = !!plugin;
-    toolSummary.textContent = plugin?.label ?? '选择工具';
+    toolSummary.textContent = plugin ? `当前工具：${plugin.label}` : '选择工具开始转换';
+    toolSummary.hidden = !!plugin;
     editor.toggleAttribute('data-private', privateReport(plugin));
     control('p', 'report-note').hidden = !privateReport(plugin);
     control('label', 'repair-option').hidden = plugin?.apiVersion !== 2 || !plugin.repairs.length;

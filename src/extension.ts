@@ -13,6 +13,7 @@ import {RequestLibrary} from './requestLibrary';
 import {registerRequestTabs} from './requestTabs';
 import {registerScratchpad} from './scratchpadView';
 import {registerSidebar} from './sidebar';
+import {registerCaptureView} from './capture/captureView';
 import {toolSettings} from './toolSettings';
 import {readHighlightPreferences} from './highlight';
 
@@ -242,9 +243,16 @@ export function activate(context: vscode.ExtensionContext): void {
     return panel;
   });
   const saveRequest = vscode.commands.registerCommand('vscpost.saveRequest', () => tabs.saveActive());
-  context.subscriptions.push(log, changed, tabs, saveRequest, entryChanged,
+  const capture = registerCaptureView({
+    assets,
+    openInRequestTab: seed => tabs.open(seed),
+    writeClipboard: text => Promise.resolve(vscode.env.clipboard.writeText(text)),
+    captureSelection: (shelf, text) => scratchpad.captureWebview(shelf, text),
+    log,
+  });
+  context.subscriptions.push(log, changed, tabs, saveRequest, entryChanged, capture,
     registerSidebar(assets, library, history, changed.event, tabs.open, (id, name) => entryChanged.fire({id, name}),
-      scratchpad.captureWebview));
+      scratchpad.captureWebview, () => capture.open()));
 }
 
 function proxyMode(value: unknown): ProxyMode | undefined {
@@ -283,81 +291,160 @@ function page(webview: vscode.Webview, assets: vscode.Uri): string {
 <body>
 <main>
   <h1 class="screen-reader">HTTP 请求工作台</h1>
-  <p id="trust" class="notice" hidden>此工作区未受信任。你仍可编辑草稿，但无法发送或另存响应。</p>
-  <div id="fold-controls" class="fold-controls"></div>
+  <p id="trust" class="notice trust-banner" hidden>此工作区未受信任。你仍可编辑草稿，但无法发送或另存响应。</p>
   <form id="request">
     <div class="request-bar">
-      <div><label>方法<select id="method">
+      <select id="method" aria-label="请求方法">
         ${methodOptions()}
-        <option value="">自定义…</option></select></label>
-        <label id="custom-field" hidden>自定义方法<input id="custom-method" maxlength="64" spellcheck="false" disabled></label></div>
-      <label class="address"><span>URL</span><input id="url" type="text" inputmode="url" placeholder="https://example.com/api" required maxlength="16384" spellcheck="false" autocomplete="off"></label>
-      <button id="send" type="submit" disabled>发送</button>
+        <option value="">自定义…</option>
+      </select>
+      <span id="custom-field" class="custom-method-field" hidden><input id="custom-method" aria-label="自定义方法" placeholder="自定义方法" maxlength="64" spellcheck="false" disabled></span>
+      <input id="url" type="text" inputmode="url" aria-label="请求 URL" placeholder="https://example.com/api" required maxlength="16384" spellcheck="false" autocomplete="off">
+      <button id="send" type="submit" class="primary" disabled>发送</button>
+      <button id="toggle-save" type="button" class="secondary save-toggle" aria-expanded="false" aria-controls="draft-panel"><span class="btn-label">保存</span><span id="draft-summary" class="tab-badge">未保存</span></button>
+      <button id="more-actions" type="button" class="secondary icon-btn" aria-label="更多操作" aria-expanded="false" aria-controls="more-actions-menu" title="更多操作">⋯</button>
     </div>
-    <p class="notice" id="missing-fields" hidden></p>
-    <details id="advanced" data-collapsible>
-      <summary>请求参数 <small id="params-summary">无附加参数</small></summary>
-      <div class="parameters">
-        <div id="query">Query <small>追加到 URL，允许重名</small></div>
-        <div id="headers">Header <small>允许重名，按行发送</small></div>
-      </div>
-      <h3>请求正文</h3><div id="request-body"><textarea aria-label="UTF-8 文本正文" id="body" rows="5" spellcheck="false" maxlength="4194304"></textarea></div>
+
+    <div id="more-actions-menu" class="inline-bar action-bar" hidden>
       <button id="save" type="button" class="secondary" disabled>发送并另存响应…</button>
-    </details>
-    <details id="draft-panel" data-collapsible><summary>保存请求 <small id="draft-summary">未保存</small></summary><div class="save-row"><label for="request-name">请求名称</label><input id="request-name" maxlength="80" placeholder="保存时填写" autocomplete="off"><button type="button" id="save-draft" class="secondary" disabled>保存</button></div></details>
-    <p id="save-status" role="status"></p>
-    <details id="auth-panel" data-collapsible><summary>环境与鉴权 <small id="auth-summary">无环境，无鉴权</small></summary>
-      <label>环境<select id="environment"><option value="">无环境</option></select></label>
-      <button type="button" id="configure-env" class="secondary">编辑环境设置</button>
-      <label>鉴权方式<select id="auth-kind"><option value="">无鉴权</option><option value="basic">Basic</option><option value="bearer">Bearer</option><option value="apiKey">API Key</option></select></label>
-      <div id="credential-fields" hidden>
-        <label>密钥别名<input id="auth-ref" value="default" maxlength="64" spellcheck="false"></label>
-        <label id="basic-fields" hidden>用户名<input id="auth-user" maxlength="256"></label>
-        <div id="api-fields" hidden><label>键名<input id="auth-key" value="X-API-Key" maxlength="64"></label><label>位置<select id="auth-place"><option value="header">请求头</option><option value="query">查询参数</option></select></label></div>
-        <button type="button" class="secondary" id="set-secret" disabled>设置密钥…</button>
-        <button type="button" class="secondary" id="remove-secret" disabled>移除密钥…</button>
-        <pre id="auth-preview" aria-label="鉴权片段预览"></pre>
-        <button type="button" class="secondary" id="copy-auth">复制脱敏鉴权片段</button>
+    </div>
+
+    <div id="draft-panel" class="inline-bar save-bar" hidden>
+      <div class="save-row">
+        <label for="request-name">请求名称</label>
+        <input id="request-name" maxlength="80" placeholder="保存时填写" autocomplete="off">
+        <button type="button" id="save-draft" class="primary" disabled>保存</button>
       </div>
-    </details><p id="credential-status" role="status"></p>
-    <details id="exchange" data-collapsible><summary>客户端模板与 cURL 导入</summary>
-      <p>添加常用请求头</p><div class="body-actions"><button type="button" class="secondary" id="preset-fetch">Chrome 预设</button><button type="button" class="secondary" id="preset-python">Python 预设</button></div>
-      <p>从当前草稿生成代码</p><div class="body-actions"><button type="button" class="secondary" id="export-fetch">Chrome Fetch</button><button type="button" class="secondary" id="export-python">Python requests</button><button type="button" class="secondary" id="export-curl">cURL</button></div>
-      <textarea hidden readonly aria-label="导出代码" id="snippet-output" rows="7" spellcheck="false"></textarea>
-      <label>导入 cURL（POSIX 引号）<textarea id="curl-input" rows="3" maxlength="4194304" spellcheck="false"></textarea></label>
-      <button type="button" class="secondary" id="import-curl">用 cURL 替换当前草稿</button><p id="exchange-status" role="status"></p>
-    </details>
+      <p id="save-status" role="status"></p>
+    </div>
+
+    <p class="notice" id="missing-fields" hidden></p>
+
+    <div class="workbench-card">
+      <div id="request-tabs" class="tab-bar" role="tablist" aria-label="请求配置">
+        <button id="req-tab-query" class="tab" type="button" role="tab" aria-selected="true" aria-controls="req-pane-query" data-req-tab="query">参数<span id="badge-query" class="tab-badge" hidden></span></button>
+        <button id="req-tab-headers" class="tab" type="button" role="tab" aria-selected="false" aria-controls="req-pane-headers" data-req-tab="headers">请求头<span id="badge-headers" class="tab-badge" hidden></span></button>
+        <button id="req-tab-body" class="tab" type="button" role="tab" aria-selected="false" aria-controls="req-pane-body" data-req-tab="body">正文<span id="badge-body" class="tab-badge" hidden></span></button>
+        <button id="req-tab-auth" class="tab" type="button" role="tab" aria-selected="false" aria-controls="auth-panel" data-req-tab="auth">鉴权与环境<span id="badge-auth" class="tab-badge" hidden></span></button>
+        <button id="req-tab-exchange" class="tab" type="button" role="tab" aria-selected="false" aria-controls="exchange" data-req-tab="exchange">导入 / 代码</button>
+      </div>
+
+      <div id="req-pane-query" class="tab-panel" role="tabpanel" aria-labelledby="req-tab-query">
+        <div id="query" class="pair-section"><p class="panel-hint">查询参数追加到 URL，允许重名。</p></div>
+      </div>
+
+      <div id="req-pane-headers" class="tab-panel" role="tabpanel" aria-labelledby="req-tab-headers" hidden>
+        <div id="headers" class="pair-section"><p class="panel-hint">请求头允许重名，按行发送。</p></div>
+      </div>
+
+      <div id="req-pane-body" class="tab-panel" role="tabpanel" aria-labelledby="req-tab-body" hidden>
+        <div id="request-body"><textarea aria-label="UTF-8 文本正文" id="body" rows="6" spellcheck="false" maxlength="4194304" placeholder="输入 UTF-8 文本正文…"></textarea></div>
+      </div>
+
+      <div id="auth-panel" class="tab-panel auth-panel" role="tabpanel" aria-labelledby="req-tab-auth" hidden>
+        <div class="field-row">
+          <label class="grow">环境<select id="environment"><option value="">无环境</option></select></label>
+          <button type="button" id="configure-env" class="secondary">编辑环境设置</button>
+        </div>
+        <label>鉴权方式<select id="auth-kind"><option value="">无鉴权</option><option value="basic">Basic</option><option value="bearer">Bearer</option><option value="apiKey">API Key</option></select></label>
+        <div id="credential-fields" class="credential-fields" hidden>
+          <div class="auth-subgrid">
+            <label>密钥别名<input id="auth-ref" value="default" maxlength="64" spellcheck="false"></label>
+            <label id="basic-fields" hidden>用户名<input id="auth-user" maxlength="256"></label>
+          </div>
+          <div id="api-fields" class="auth-subgrid" hidden>
+            <label>键名<input id="auth-key" value="X-API-Key" maxlength="64"></label>
+            <label>位置<select id="auth-place"><option value="header">请求头</option><option value="query">查询参数</option></select></label>
+          </div>
+          <div class="body-actions">
+            <button type="button" class="secondary" id="set-secret" disabled>设置密钥…</button>
+            <button type="button" class="secondary" id="remove-secret" disabled>移除密钥…</button>
+            <button type="button" class="secondary" id="copy-auth">复制脱敏鉴权片段</button>
+          </div>
+          <pre id="auth-preview" aria-label="鉴权片段预览"></pre>
+        </div>
+        <p id="credential-status" role="status"></p>
+      </div>
+
+      <div id="exchange" class="tab-panel exchange-stack" role="tabpanel" aria-labelledby="req-tab-exchange" hidden>
+        <div class="exchange-group">
+          <span class="group-label">添加常用请求头</span>
+          <div class="body-actions"><button type="button" class="secondary" id="preset-fetch">Chrome 预设</button><button type="button" class="secondary" id="preset-python">Python 预设</button></div>
+        </div>
+        <div class="exchange-group">
+          <span class="group-label">从当前草稿生成代码</span>
+          <div class="body-actions"><button type="button" class="secondary" id="export-fetch">Chrome Fetch</button><button type="button" class="secondary" id="export-python">Python requests</button><button type="button" class="secondary" id="export-curl">cURL</button></div>
+          <textarea hidden readonly aria-label="导出代码" id="snippet-output" rows="7" spellcheck="false"></textarea>
+        </div>
+        <div class="exchange-group">
+          <label class="group-label" for="curl-input">导入 cURL（POSIX 引号）</label>
+          <textarea id="curl-input" rows="3" maxlength="4194304" spellcheck="false" placeholder="粘贴 curl 命令…"></textarea>
+          <div class="body-actions"><button type="button" class="secondary" id="import-curl">用 cURL 替换当前草稿</button></div>
+        </div>
+        <p id="exchange-status" role="status"></p>
+      </div>
+    </div>
   </form>
-  <section aria-labelledby="response-title">
-    <p id="status" role="status">尚未发送请求。</p>
-    <p id="network-info" class="muted" hidden></p>
-    <details id="response-panel" data-collapsible open><summary id="response-title">响应 <small id="response-summary">等待发送</small></summary>
-    <div id="stream" hidden><h3>SSE 事件</h3><p id="event-count"></p><div id="event-list" tabindex="0" aria-label="最近收到的事件"></div></div>
-    <div id="result" hidden>
-      <div class="response-summary" aria-label="响应摘要">
-        <strong id="response-code"></strong>
-        <dl class="metric-list">
-          <div><dt>协议</dt><dd id="response-protocol"></dd></div>
-          <div><dt>总耗时</dt><dd id="response-duration"></dd></div>
-          <div><dt>传输</dt><dd id="response-wire-bytes"></dd></div>
-          <div><dt>正文</dt><dd id="response-decoded-bytes"></dd></div>
-        </dl>
+
+  <section class="response-section" aria-labelledby="response-title">
+    <div class="response-header-bar">
+      <h2 id="response-title" class="screen-reader">响应</h2>
+      <p id="status" role="status">尚未发送请求。</p>
+      <p id="network-info" class="muted" hidden></p>
+    </div>
+
+    <div id="response-workspace" class="response-workspace" hidden>
+      <div id="result" class="response-pill-strip" aria-label="响应摘要" hidden>
+        <strong id="response-code" class="status-code-pill"></strong>
+        <span class="meta-pill"><span class="meta-label">协议</span><span id="response-protocol"></span></span>
+        <span class="meta-pill"><span class="meta-label">总耗时</span><span id="response-duration"></span></span>
+        <span class="meta-pill"><span class="meta-label">传输</span><span id="response-wire-bytes"></span></span>
+        <span class="meta-pill"><span class="meta-label">正文</span><span id="response-decoded-bytes"></span></span>
       </div>
       <p id="notice" class="notice" hidden></p>
-      <details id="response-details" data-collapsible><summary>响应详情 <small id="response-meta"></small></summary>
-        <h3>最终一跳耗时</h3><dl id="phases" class="metric-list">
-          <div><dt>连接</dt><dd id="phase-connect"></dd></div>
-          <div><dt>首字节</dt><dd id="phase-first-byte"></dd></div>
-          <div><dt>下载</dt><dd id="phase-download"></dd></div>
-        </dl>
+
+      <div id="response-tabs" class="tab-bar" role="tablist" aria-label="响应视图">
+        <button id="res-tab-body" class="tab" type="button" role="tab" aria-selected="true" aria-controls="res-pane-body" data-res-tab="body">正文<span id="response-body-summary" class="tab-badge" hidden></span></button>
+        <button id="res-tab-details" class="tab" type="button" role="tab" aria-selected="false" aria-controls="res-pane-details" data-res-tab="details">响应头与耗时<span id="response-meta" class="tab-badge" hidden></span></button>
+        <button id="res-tab-render" class="tab" type="button" role="tab" aria-selected="false" aria-controls="response-render" data-res-tab="render" hidden>试渲染<span id="badge-render" class="tab-badge" hidden></span></button>
+        <button id="res-tab-stream" class="tab" type="button" role="tab" aria-selected="false" aria-controls="stream" data-res-tab="stream" hidden>事件流<span id="badge-stream" class="tab-badge" hidden></span></button>
+      </div>
+
+      <div id="res-pane-body" class="tab-panel" role="tabpanel" aria-labelledby="res-tab-body">
+        <h3 id="body-title" class="screen-reader">正文预览</h3>
+        <pre id="response-body" tabindex="0"></pre>
+        <p id="highlight-status" class="notice" role="status"></p>
+        <p id="line-ending-boundary" class="notice" role="status" hidden>预览截断处的行尾类型无法确认。</p>
+      </div>
+
+      <div id="res-pane-details" class="tab-panel" role="tabpanel" aria-labelledby="res-tab-details" hidden>
+        <div class="phases-strip">
+          <span class="group-label">最终一跳耗时</span>
+          <dl id="phases" class="metric-pills">
+            <div><dt>连接</dt><dd id="phase-connect"></dd></div>
+            <div><dt>首字节</dt><dd id="phase-first-byte"></dd></div>
+            <div><dt>下载</dt><dd id="phase-download"></dd></div>
+          </dl>
+        </div>
         <pre id="response-headers" tabindex="0"></pre>
-      </details>
-      <details id="response-body-panel" data-collapsible open><summary>正文预览 <small id="response-body-summary"></small></summary><h3 id="body-title" class="screen-reader">正文预览</h3><pre id="response-body" tabindex="0"></pre><p id="highlight-status" class="notice" role="status"></p><p id="line-ending-boundary" class="notice" role="status" hidden>预览截断处的行尾类型无法确认。</p></details>
-      <details id="response-render" data-collapsible hidden><summary>响应渲染 <small id="render-status" role="status"></small></summary>
-        <div class="body-actions"><button type="button" class="secondary" id="try-render" disabled>试渲染</button><button type="button" class="secondary" id="close-render" hidden>关闭渲染</button></div>
-      </details>
+      </div>
+
+      <div id="response-render" class="tab-panel" role="tabpanel" aria-labelledby="res-tab-render" hidden>
+        <div class="render-bar">
+          <span id="render-status" class="muted" role="status"></span>
+          <div class="body-actions">
+            <button type="button" class="secondary" id="try-render" disabled>试渲染</button>
+            <button type="button" class="secondary" id="close-render" hidden>关闭渲染</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stream" class="tab-panel" role="tabpanel" aria-labelledby="res-tab-stream" hidden>
+        <p id="event-count" class="muted"></p>
+        <div id="event-list" tabindex="0" aria-label="最近收到的事件"></div>
+      </div>
     </div>
-  </details></section>
+  </section>
 </main>
 <script nonce="${nonce}" src="${resource('main.js')}"></script>
 </body>

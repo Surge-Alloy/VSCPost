@@ -30,17 +30,17 @@ export async function verifyTrust(port: string): Promise<void> {
     await vscode.commands.executeCommand('vscpost.openScratchpad');
     let pad: Awaited<ReturnType<typeof requestFrame>> | undefined;
     for (let i = 0; i < 60 && !pad; i++) {
-      try {pad = await requestFrame(session, '#scratchpad #session-add:not(:disabled)');} catch {await pause(100);}
+      try {pad = await requestFrame(session, '#scratchpad #quick-save:not(:disabled)');} catch {await pause(100);}
     }
     assert.ok(pad);
-    assert.ok(await pad("return el('#workspace-add').disabled && el('#workspace-lifetime').textContent.includes('信任工作区')"));
+    assert.ok(await pad("return el('#quick-shelf-workspace').disabled && el('#workspace-lifetime').textContent.includes('信任工作区')"));
     await vscode.commands.executeCommand('workbench.trust.manage');
     const page = browser.contexts().flatMap(context => context.pages()).find(item => item.url().includes('workbench')); assert.ok(page);
     await page.getByRole('button', {name: 'Trust', exact: true}).first().click({timeout:6000});
     for (let i=0; i<60 && !vscode.workspace.isTrusted; i++) await pause(50);
     assert.ok(vscode.workspace.isTrusted);
-    for (let i = 0; i < 60 && !await pad("return !el('#workspace-add').disabled"); i++) await pause(60);
-    assert.ok(await pad("return !el('#workspace-add').disabled"));
+    for (let i = 0; i < 60 && !await pad("return !el('#quick-shelf-workspace').disabled"); i++) await pause(60);
+    assert.ok(await pad("return !el('#quick-shelf-workspace').disabled"));
     console.log('[VSCPost host] restricted scratchpad -> workspace shelf enabled on grant');
     await vscode.commands.executeCommand('workbench.action.previousEditor');
     for (let i=0; i<60; i++) {if (await run("return el('#trust').hidden && !el('#send').disabled && !el('#save-draft').disabled")) break; await pause(50);}

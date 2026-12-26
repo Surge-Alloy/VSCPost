@@ -21,12 +21,22 @@ export type PadAction =
 /** A selected text fragment sent by one of VSCPost's own Webviews. */
 export interface SelectionCaptureMessage {readonly type: 'captureSelection'; readonly shelf: Shelf; readonly text: string}
 
+/** An explicit user request from the Scratchpad Webview to import the system clipboard. */
+export interface ClipboardCaptureMessage {readonly type: 'captureClipboard'; readonly shelf: Shelf}
+
 /** Validate a Webview selection capture before handing it to the host service. */
 export function parseSelectionCapture(raw: unknown): SelectionCaptureMessage | undefined {
   if (typeof raw !== 'object' || raw === null || !('type' in raw) || raw.type !== 'captureSelection' ||
       !('shelf' in raw) || (raw.shelf !== 'session' && raw.shelf !== 'workspace') ||
       !('text' in raw) || typeof raw.text !== 'string') return;
   return {type: 'captureSelection', shelf: raw.shelf, text: raw.text};
+}
+
+/** Validate an explicit Scratchpad clipboard capture request. */
+export function parseClipboardCapture(raw: unknown): ClipboardCaptureMessage | undefined {
+  if (typeof raw !== 'object' || raw === null || !('type' in raw) || raw.type !== 'captureClipboard' ||
+      !('shelf' in raw) || (raw.shelf !== 'session' && raw.shelf !== 'workspace')) return;
+  return {type: 'captureClipboard', shelf: raw.shelf};
 }
 
 /** Maximum entry count per shelf. */

@@ -108,9 +108,9 @@ export async function verifyNetwork(port: string, fixtures: string): Promise<voi
       const id = info.slice(-36);
       assert.ok(!ids.has(id)); ids.add(id);
       if (code === '502') {
-        assert.ok(await run("return el('#response-body').textContent.includes('空正文（0 B）') && el('#response-render').hidden"));
-        assert.ok(await run("return el('#response-meta').closest('details') && el('#response-headers').textContent.toLowerCase().includes('content-length: 0')"));
-        if (!expectedProxy) assert.equal(await run("return el('#response-meta').textContent"), '2 个响应头');
+        assert.ok(await run("return el('#response-body').textContent.includes('空正文（0 B）') && el('#response-render').hidden && el('[data-res-tab=render]').hidden"));
+        assert.ok(await run("return !!el('#response-meta').closest('[data-res-tab=details]') && el('#response-headers').textContent.toLowerCase().includes('content-length: 0')"));
+        if (!expectedProxy) assert.equal(await run("return el('#response-meta').textContent"), '2');
       } else if (!code) {
         assert.ok(await run("return !el('#response-body').textContent && !el('#response-headers').textContent && !el('#response-meta').textContent"));
         assert.ok(await run(label === 'partial' ? "return el('#status').textContent.includes('已收到 HTTP 200')" :

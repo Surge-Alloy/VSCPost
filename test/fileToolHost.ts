@@ -11,9 +11,9 @@ type Evaluate = Awaited<ReturnType<typeof requestFrame>>;
 
 async function sidebar(session: CDPSession): Promise<Evaluate> {
   for (let attempt = 0; attempt < 60; attempt++) {
-    try {return await requestFrame(session, '#file-tools summary');} catch {await pause(100);}
+    try {return await requestFrame(session, '[data-sidebar-tab="files"]');} catch {await pause(100);}
   }
-  throw new Error('Missing file tools in sidebar');
+  throw new Error('Missing file tools tab in sidebar');
 }
 
 const MIB = 1024 * 1024;
@@ -73,12 +73,12 @@ export async function verifyFileTools(port: string): Promise<void> {
     }
     const state = await run(`return {nameTag:el('#file-name')?.tagName, pick:!!el('#file-pick').onclick,
       newRequest:!!el('#new').onclick, history:!el('#record-history').hidden,
-      visible:el('#file-tools summary').getClientRects().length>0, editorHidden:el('#tool-editor').hidden}`);
+      visible:el('[data-sidebar-tab="files"]').getClientRects().length>0, editorHidden:el('#tool-editor').hidden}`);
     assert.deepEqual(state, {nameTag:'STRONG', pick:true, newRequest:true, history:true, visible:true, editorHidden:true});
     assert.ok(await run(`return !el('#file-pick').disabled && el('#file-md5').disabled && el('#file-cancel').hidden && el('#file-result').readOnly`));
     console.log('[VSCPost host] independent file tool entry and idle state passed');
-    await run("el('#file-tools summary').click()");
-    assert.ok(await run("return el('#file-pick').getClientRects().length>0"));
+    await run("el('[data-sidebar-tab=\"files\"]').click()");
+    assert.ok(await run("return !el('#file-tools').hidden && el('#file-pick').getClientRects().length>0"));
 
     const dialog = vscode.workspace.getConfiguration('files');
     const previous = dialog.inspect<boolean>('simpleDialog.enable')?.globalValue;
@@ -115,19 +115,24 @@ export async function verifyFileTools(port: string): Promise<void> {
       } finally {await prefs.update('disabled', previousDisabled, vscode.ConfigurationTarget.Global);}
       await until(run, "!el('#file-md5').hidden && !el('#file-hex-encode').hidden");
       await choose('pick', source);
+      assert.ok(await run("return !el('#file-tab-badge').hidden && el('#file-tab-badge').dataset.state==='ready'"));
       await run("el('#file-md5').click()");
       await until(run, "el('#file-result').value.length===32");
       assert.equal(await run("return el('#file-result').value"), createHash('md5').update(contents).digest('hex'));
-      assert.ok(await run("return el('#file-base64-encode').disabled"));
+      assert.ok(await run("return el('#file-base64-encode').disabled && !el('#file-tab-badge').hidden && el('#file-tab-badge').textContent==='✓'"));
       await choose('pick', source);
       await choose('base64-encode');
       assert.ok(await run("return !el('#file-base64-encode').disabled"));
       await choose('base64-encode', encoded);
       const saved = "el('#file-status').textContent.startsWith('已保存')";
       await until(run, saved);
+      assert.ok(await run("return !el('#file-tab-badge').hidden && el('#file-tab-badge').textContent==='✓'"));
       assert.equal((await readFile(encoded)).toString(), contents.toString('base64'));
       assert.deepEqual(await readFile(source), contents);
-      console.log('[VSCPost host] VS Code simple dialogs, dismiss, MD5 and Base64 save passed, source unchanged');
+      await run("el('[data-sidebar-tab=\"history\"]').click()");
+      assert.ok(await run("return el('#file-tools').hidden && !el('#file-tab-badge').hidden && el('#file-tab-badge').textContent==='✓'"));
+      await run("el('[data-sidebar-tab=\"files\"]').click()");
+      console.log('[VSCPost host] VS Code simple dialogs, dismiss, MD5, Base64 save and live tab badge passed, source unchanged');
       if (process.env.VSCPOST_FILE_BENCH !== '1') return;
       const residue = async () => (await readdir(profile)).filter(name => name.startsWith('.vscpost-') && name.endsWith('.tmp')).length;
       for (const mib of [100, 25, 1]) {
@@ -137,36 +142,39 @@ export async function verifyFileTools(port: string): Promise<void> {
           for (const codec of ['hex', 'base64'] as const) {
             const output = `${path}.${codec}`;
             await choose('pick', path);
-            await run("el('#file-tools').open=false");
             const baseHeap = await run.heapUsed();
             const baseRss = process.memoryUsage.rss();
             let peakRss = baseRss;
             let peakHeap = baseHeap;
             let samples = 0;
-            let sawCollapsedProgress = false;
+            let sawBackgroundProgress = false;
             const timer = setInterval(() => {peakRss = Math.max(peakRss, process.memoryUsage.rss());}, 10);
             try {
               await choose(`${codec}-encode`, output);
+              await run("el('[data-sidebar-tab=\"history\"]').click()");
               const end = performance.now() + 30000;
               do {
                 peakHeap = Math.max(peakHeap, await run.heapUsed());
                 samples++;
-                const progressSummary = await run(`return el('#file-tools').open===false &&
+                const progressSummary = await run(`return el('#file-tools').hidden &&
                   el('#file-status').textContent.startsWith('读取') &&
+                  !el('#file-tab-badge').hidden &&
+                  el('#file-tab-badge').dataset.state==='running' &&
                   el('#file-summary').textContent.includes(el('#file-status').textContent)`);
                 if (progressSummary) {
-                  const firstProgressUpdate = !sawCollapsedProgress;
-                  sawCollapsedProgress = true;
-                  assert.equal(await run("return el('#file-tools').open"), false);
-                  if (firstProgressUpdate) console.log('[VSCPost host] collapsed file tool summary tracks live progress');
+                  const firstProgressUpdate = !sawBackgroundProgress;
+                  sawBackgroundProgress = true;
+                  assert.equal(await run("return el('#file-tools').hidden"), true);
+                  if (firstProgressUpdate) console.log('[VSCPost host] background file tab badge tracks live progress');
                 }
                 if (await run(`return ${saved}`)) break;
                 await pause(20);
               } while (performance.now() < end);
               assert.ok(await run(`return ${saved}`));
               if (mib >= 25) {
-                assert.ok(sawCollapsedProgress, 'Collapsed file tool summary should track a progress update');
+                assert.ok(sawBackgroundProgress, 'Background file tab badge should track a progress update');
               }
+              await run("el('[data-sidebar-tab=\"files\"]').click()");
             } finally {clearInterval(timer);}
             const bytes = (await stat(output)).size;
             assert.equal(bytes, codec === 'hex' ? 2 * mib * MIB : Math.ceil(mib * MIB / 3) * 4);

@@ -21,6 +21,7 @@ export function bindFileTools(host: {postMessage(message: FileToolClientMessage)
   const digest = control('label', 'file-digest');
   const operations = control('div', 'file-operations');
   const summary = control('small', 'file-summary');
+  const tabBadge = control('span', 'file-tab-badge');
   let selected: FileToolSelection | undefined;
   let taskId: string | undefined;
   let busy = false;
@@ -31,6 +32,39 @@ export function bindFileTools(host: {postMessage(message: FileToolClientMessage)
     const currentStatus = status.textContent || '';
     summary.textContent = busy && file && currentStatus ? `${file} - ${currentStatus}` :
       file || currentStatus || '未选择文件';
+
+    if (busy && taskId) {
+      const pct = progress.max > 0 ? Math.min(100, Math.floor((progress.value / progress.max) * 100)) : 0;
+      tabBadge.textContent = progress.value > 0 ? `${pct}%` : '…';
+      tabBadge.dataset.state = 'running';
+      tabBadge.title = summary.textContent;
+      tabBadge.hidden = false;
+    } else if (busy) {
+      tabBadge.textContent = '…';
+      tabBadge.dataset.state = 'running';
+      tabBadge.title = '等待选择文件…';
+      tabBadge.hidden = false;
+    } else if (selected) {
+      tabBadge.textContent = '•';
+      tabBadge.dataset.state = 'ready';
+      tabBadge.title = file;
+      tabBadge.hidden = false;
+    } else if (currentStatus.startsWith('完成') || currentStatus.startsWith('已保存')) {
+      tabBadge.textContent = '✓';
+      tabBadge.dataset.state = 'done';
+      tabBadge.title = currentStatus;
+      tabBadge.hidden = false;
+    } else if (currentStatus) {
+      tabBadge.textContent = '!';
+      tabBadge.dataset.state = 'warn';
+      tabBadge.title = currentStatus;
+      tabBadge.hidden = false;
+    } else {
+      tabBadge.textContent = '';
+      tabBadge.removeAttribute('data-state');
+      tabBadge.title = '';
+      tabBadge.hidden = true;
+    }
   }
   const buttons = FILE_OPERATIONS.map(operation => {
     const button = document.createElement('button');

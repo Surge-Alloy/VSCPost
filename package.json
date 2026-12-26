@@ -3,7 +3,7 @@
   "displayName": "VSCPost",
   "description": "A local HTTP/HTTPS request workbench for VS Code.",
   "publisher": "vscpost",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -90,6 +90,11 @@
         "category": "VSCPost"
       },
       {
+        "command": "vscpost.openCapture",
+        "title": "%command.openCapture%",
+        "category": "VSCPost"
+      },
+      {
         "command": "vscpost.saveRequest",
         "title": "%command.saveRequest%",
         "category": "VSCPost"
@@ -111,9 +116,22 @@
       }
     ],
     "keybindings": [
-      {"command": "vscpost.saveRequest", "key": "ctrl+s", "mac": "cmd+s", "when": "webviewFocus && activeWebviewPanelId == 'vscpost.workbench'"},
-      {"command": "vscpost.captureTemporary", "key": "ctrl+k ctrl+g", "when": "editorTextFocus && editorHasSelection"},
-      {"command": "vscpost.capturePersistent", "key": "ctrl+k ctrl+shift+g", "when": "editorTextFocus && editorHasSelection"}
+      {
+        "command": "vscpost.saveRequest",
+        "key": "ctrl+s",
+        "mac": "cmd+s",
+        "when": "webviewFocus && activeWebviewPanelId == 'vscpost.workbench'"
+      },
+      {
+        "command": "vscpost.captureTemporary",
+        "key": "ctrl+k ctrl+g",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "vscpost.capturePersistent",
+        "key": "ctrl+k ctrl+shift+g",
+        "when": "editorTextFocus && editorHasSelection"
+      }
     ],
     "configuration": {
       "title": "VSCPost",
@@ -130,13 +148,48 @@
           "default": true,
           "description": "%config.highlights.enabled%"
         },
-        "vscpost.highlights.categories.contest": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.contest%"},
-        "vscpost.highlights.categories.auth": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.auth%"},
-        "vscpost.highlights.categories.result": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.result%"},
-        "vscpost.highlights.categories.path": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.path%"},
-        "vscpost.highlights.categories.encoding": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.encoding%"},
-        "vscpost.highlights.categories.system": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.system%"},
-        "vscpost.highlights.categories.database": {"type": "boolean", "scope": "application", "default": true, "description": "%config.highlights.database%"},
+        "vscpost.highlights.categories.contest": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.contest%"
+        },
+        "vscpost.highlights.categories.auth": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.auth%"
+        },
+        "vscpost.highlights.categories.result": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.result%"
+        },
+        "vscpost.highlights.categories.path": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.path%"
+        },
+        "vscpost.highlights.categories.encoding": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.encoding%"
+        },
+        "vscpost.highlights.categories.system": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.system%"
+        },
+        "vscpost.highlights.categories.database": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "%config.highlights.database%"
+        },
         "vscpost.tools.hover.enabled": {
           "type": "boolean",
           "scope": "application",
@@ -179,6 +232,12 @@
           ],
           "default": "direct",
           "description": "%config.proxyMode%"
+        },
+        "vscpost.capture.browserPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "%config.capture.browserPath%"
         },
         "vscpost.timeoutMs": {
           "type": "integer",

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {NoteStore, Scratchpad} from '../src/scratchpad';
-import {isEntryList, isNote, PAD_LIMIT, parsePadAction, parseSelectionCapture, type Shelf} from '../src/scratchpadProtocol';
+import {isEntryList, isNote, PAD_LIMIT, parseClipboardCapture, parsePadAction, parseSelectionCapture, type Shelf} from '../src/scratchpadProtocol';
 
 const SAMPLE = {title: '测试标题', text: '  0x48656c6c6f\t\r\n第二行  \n'};
 function fixture(values = new Map<string, string>()) {
@@ -148,6 +148,17 @@ test('E4 Webview capture envelope accepts only shelf and string text', () => {
     const parsed = parseSelectionCapture(value);
     if (value && typeof value === 'object' && 'id' in value) assert.equal(parsed?.type, 'captureSelection');
     else assert.equal(parsed, undefined);
+  }
+});
+
+test('clipboard capture envelope narrows shelf and strips extra fields', () => {
+  assert.deepEqual(parseClipboardCapture({type: 'captureClipboard', shelf: 'session', extra: 'ignored'}),
+    {type: 'captureClipboard', shelf: 'session'});
+  assert.deepEqual(parseClipboardCapture({type: 'captureClipboard', shelf: 'workspace'}),
+    {type: 'captureClipboard', shelf: 'workspace'});
+  for (const invalid of [null, undefined, 'captureClipboard', {}, {type: 'captureClipboard'},
+    {type: 'captureClipboard', shelf: 'other'}, {type: 'copy', shelf: 'session'}]) {
+    assert.equal(parseClipboardCapture(invalid), undefined);
   }
 });
 

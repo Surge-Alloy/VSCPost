@@ -123,15 +123,16 @@ export async function verifyHover(port: string): Promise<void> {
       for (let attempt = 0; attempt < 50; attempt++) {if (await run(script)) return; await pause(100);}
       assert.fail(`Webview condition not reached: ${script}`);
     }
-    assert.ok(await run("return !el('#draft-panel').open && el('#draft-summary').textContent==='未保存' && el('#params-summary').textContent==='无附加参数'"));
-    assert.equal(await run("const sections=[...doc.querySelectorAll('details[data-collapsible]')];const before=sections.map(item=>item.open);const button=el('#fold-controls button');button.click();const expanded=sections.every(item=>item.open);button.click();const collapsed=sections.every(item=>!item.open);button.click();const expandedAgain=sections.every(item=>item.open);sections.forEach((item,index)=>{item.open=before[index]});return expanded&&collapsed&&expandedAgain"), true, 'E2 bulk fold is reversible and keeps the original open state');
+    assert.ok(await run("return el('#draft-panel').hidden && el('#more-actions-menu').hidden && el('#draft-summary').textContent==='未保存' && el('#badge-query').hidden && el('#badge-headers').hidden && el('#badge-body').hidden && el('#badge-auth').hidden && el('[data-req-tab=query]').getAttribute('aria-selected')==='true' && !el('#req-pane-query').hidden && el('#req-pane-headers').hidden"));
+    assert.equal(await run("el('#more-actions').click();const menuOpen=!el('#more-actions-menu').hidden && el('#save').getClientRects().length>0;el('#more-actions').click();const menuClosed=el('#more-actions-menu').hidden;el('#toggle-save').click();const saveOpen=!el('#draft-panel').hidden;el('#toggle-save').click();const saveClosed=el('#draft-panel').hidden;return menuOpen&&menuClosed&&saveOpen&&saveClosed"), true, 'Compact save and more-actions popovers toggle cleanly');
+    assert.equal(await run("const qTab=el('[data-req-tab=query]');qTab.focus();qTab.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));const onHeaders=el('[data-req-tab=headers]').getAttribute('aria-selected')==='true' && !el('#req-pane-headers').hidden && el('#req-pane-query').hidden;el('[data-req-tab=headers]').dispatchEvent(new doc.defaultView.KeyboardEvent('keydown',{key:'End',bubbles:true}));const onExchange=el('[data-req-tab=exchange]').getAttribute('aria-selected')==='true' && !el('#exchange').hidden;el('[data-req-tab=exchange]').dispatchEvent(new doc.defaultView.KeyboardEvent('keydown',{key:'Home',bubbles:true}));const backQuery=el('[data-req-tab=query]').getAttribute('aria-selected')==='true' && !el('#req-pane-query').hidden;return onHeaders&&onExchange&&backQuery"), true, 'Request tablist supports keyboard navigation and hides inactive panels');
     const capturePage = browser.contexts().flatMap(context => context.pages()).find(page => page.url().includes('workbench'));
     const captureDir = process.env.VSCPOST_TEST_PROFILE;
     if (capturePage && captureDir) await capturePage.screenshot({path: join(captureDir, '..', 'acceptance-request.png')});
     const value = `el('#query input[aria-label="Query 值"]')`;
     const key = `el('#query input[aria-label="Query 名称"]')`;
     const tip = `el('#decode-tip')`;
-    await run("el('#advanced').open=true"); await pause(150);
+    await run("el('[data-req-tab=query]').click()"); await pause(100);
     await run(`const field=el('#url');field.value='capture-this';field.focus();field.setSelectionRange(0,field.value.length);for(const key of ['k','g'])field.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown',{key,ctrlKey:true,bubbles:true,cancelable:true}))`);
     let captures: unknown[] = [];
     for (let attempt=0; attempt<30; attempt++) {
@@ -145,12 +146,17 @@ export async function verifyHover(port: string): Promise<void> {
     const visible = (preview: string) => `return !${tip}.hidden && ${tip}.textContent.includes('${preview}')`;
     const sample = 'SGVsbG8sIFZTQ1Bvc3Qh';
     const encoded = '%E4%BD%A0%E5%A5%BD';
+    const poll = async (script: string, attempts = 30): Promise<boolean> => {
+      for (let attempt = 0; attempt < attempts; attempt++) {
+        if (await run(script)) return true;
+        await pause(100);
+      }
+      return false;
+    };
     await run(`${key}.value='${sample}';${value}.value='';${enter(key)}`);
-    await pause(700);
-    const nameOnly = await run(visible('Hello, VSCPost!'));
+    const nameOnly = await poll(visible('Hello, VSCPost!'));
     await run(`${key}.value='';${value}.value='${encoded}';${value}.focus({preventScroll:true})`);
-    await pause(700);
-    const valueOnly = await run(visible('你好'));
+    const valueOnly = await poll(visible('你好'));
     assert.deepEqual({nameOnly, valueOnly}, {nameOnly:true, valueOnly:true}, 'H01/H02: independent Query controls');
     const input = (field: string) => `${field}.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}))`;
     await run(`${key}.value='Authorization';${input(key)}`);
@@ -160,13 +166,15 @@ export async function verifyHover(port: string): Promise<void> {
     const row = "el('#headers .pair:last-child')";
     const headerName = `${row}.querySelector('input')`;
     const headerValue = `${row}.querySelectorAll('input')[1]`;
-    await run(`el('#headers > button').click();${headerName}.value='${sample}';${headerValue}.value='${encoded}'`);
+    await run(`el('[data-req-tab=headers]').click();el('#headers > button').click();${headerName}.value='${sample}';${headerValue}.value='${encoded}';${input(headerValue)}`);
     await pause(150);
+    assert.equal(await run("return !el('#badge-headers').hidden && el('#badge-headers').textContent==='1'"), true, 'Header tab shows live row count badge');
     await run(enter(headerName)); await until(visible('Hello, VSCPost!'));
     await run(enter(headerValue)); await until(visible('你好'));
     await run(`${row}.querySelector('button').click()`);
-    assert.ok(await run(`return ${tip}.hidden && doc.querySelectorAll('#decode-tip').length===1`));
+    assert.ok(await run(`return ${tip}.hidden && doc.querySelectorAll('#decode-tip').length===1 && el('#badge-headers').hidden`));
     const bodyBox = "el('#body')";
+    await run("el('[data-req-tab=body]').click()"); await pause(100);
     await run(`${bodyBox}.focus({preventScroll:true});${bodyBox}.dispatchEvent(new doc.defaultView.CompositionEvent('compositionstart'));${bodyBox}.value='${sample}';${input(bodyBox)}`);
     await pause(550); assert.ok(await run(`return ${tip}.hidden`));
     await run(`${bodyBox}.dispatchEvent(new doc.defaultView.CompositionEvent('compositionend'))`);
@@ -176,12 +184,15 @@ export async function verifyHover(port: string): Promise<void> {
     assert.equal(await run(`return ${bodyBox}.value.slice(${bodyBox}.selectionStart,${bodyBox}.selectionEnd)`), '0x48656c6c6f');
     await run(`const field=${bodyBox};field.value='Authorization: 0x48656c6c6f';field.setSelectionRange(15,27);${input(bodyBox)}`);
     await pause(550); assert.ok(await run(`return ${tip}.hidden`));
-    await run(`${bodyBox}.value='';${bodyBox}.blur();const url=el('#url');url.value='https://example.org/?note=${encoded}';url.focus({preventScroll:true});url.setSelectionRange(26,url.value.length)`);
+    await run(`${bodyBox}.value='';${input(bodyBox)};${bodyBox}.blur();const url=el('#url');url.value='https://example.org/?note=${encoded}';url.focus({preventScroll:true});url.setSelectionRange(26,url.value.length)`);
     await until(visible('你好'));
-    await run(`el('#url').blur();${key}.value='note';${value}.value='${sample}'`);
-    await run(`el('#advanced').open=false`); await pause(100);
-    assert.ok(await run(`return ${tip}.hidden`));
-    await run(`el('#advanced').open=true`); await pause(100);
+    await run(`el('#url').blur();el('[data-req-tab=query]').click();${key}.value='note';${value}.value='${sample}';${input(value)}`);
+    assert.equal(await run("return !el('#badge-query').hidden && el('#badge-query').textContent==='1'"), true, 'Query tab shows live row count badge');
+    await run(`${value}.dispatchEvent(new doc.defaultView.PointerEvent('pointerenter'))`);
+    await until(visible('Hello, VSCPost!'));
+    await run(`el('[data-req-tab=headers]').click()`); await pause(100);
+    assert.ok(await run(`return ${tip}.hidden`), 'Switching tabs dismisses active hover preview');
+    await run(`el('[data-req-tab=query]').click()`); await pause(100);
     console.log('[VSCPost host] H01/H02 independent fields, dynamic Header, sensitive rename, IME, body and URL selection passed');
     await run(`${value}.dispatchEvent(new doc.defaultView.PointerEvent('pointerenter'))`);
     await until(`return !${tip}.hidden && ${tip}.textContent.includes('Hello, VSCPost!')`);
@@ -203,12 +214,12 @@ export async function verifyHover(port: string): Promise<void> {
       return blocked && !el('#send').disabled && field===doc.activeElement && field.selectionStart===2`));
     await run(`${value}.value='3';${input(value)};el('#query > button').click();el('#query .pair:last-child button').click()`);
     assert.equal(await run("return el('#url').value"), sourceUrl);
-    await run(`el('#draft-panel').open=true;el('#request-name').value='请求复用';el('#body').value='中文';${input(bodyBox)};el('#save-draft').click()`);
-    await until("return el('#save-status').textContent.includes('已保存')");
+    await run(`el('#toggle-save').click();el('#request-name').value='请求复用';el('[data-req-tab=body]').click();el('#body').value='中文';${input(bodyBox)};el('#save-draft').click()`);
+    await until("return el('#save-status').textContent.includes('已保存') && el('#draft-summary').textContent==='请求复用'");
     assert.equal(await run("return el('#url').value"), sourceUrl);
-    await run("el('#exchange').open=true;el('#export-curl').click()");
+    await run("el('[data-req-tab=exchange]').click();el('#export-curl').click()");
     assert.ok(await run(`return el('#snippet-output').value.split('${expectedPath}').length===2 && !el('#snippet-output').value.includes('&b=3&b=3')`));
-    await run("el('#exchange').open=false");
+    await run("el('[data-req-tab=query]').click()");
     await run("el('#send').click()");
     await until("return !!el('#response-body .inspectable')");
     assert.equal(requestPaths[0], expectedPath);
@@ -228,15 +239,16 @@ export async function verifyHover(port: string): Promise<void> {
     await run("el('#response-body .inspectable').dispatchEvent(new doc.defaultView.FocusEvent('focus'))"); await until(`return ${tip}.textContent.includes('你好')`);
     await prefs.update('hover.enabled', false, vscode.ConfigurationTarget.Global); await until(`return ${tip}.hidden`);
     await prefs.update('hover.enabled', true, vscode.ConfigurationTarget.Global);
-    await run("el('#response-headers').closest('details').open=true"); await pause(100);
+    await run("el('[data-res-tab=details]').click()"); await pause(100);
+    assert.ok(await run("return !el('#res-pane-details').hidden && el('#res-pane-body').hidden && el('#response-code').dataset.statusClass==='ok'"));
     await run("[...doc.querySelectorAll('#response-headers .inspectable')].find(node=>node.textContent==='0x48656c6c6f').dispatchEvent(new doc.defaultView.PointerEvent('pointerenter'))");
     await until(`return ${tip}.textContent.includes('Hello')`);
     await prefs.update('disabled', ['hex'], vscode.ConfigurationTarget.Global); await until(`return ${tip}.hidden`);
     assert.equal(sends, 1);
-    await run("el('#body').value='已修改';el('#body').dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));el('#draft-panel').open=false;el('#advanced').open=false");
-    assert.ok(await run("return el('#draft-summary').textContent.includes('有未保存修改') && el('#params-summary').textContent.includes('文本正文')"));
+    await run("el('[data-req-tab=body]').click();el('#body').value='已修改';el('#body').dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));if(!el('#draft-panel').hidden)el('#toggle-save').click();el('[data-req-tab=query]').click()");
+    assert.ok(await run("return el('#draft-summary').textContent.includes('有未保存修改') && el('#badge-body').textContent.includes('文本正文') && !el('#badge-body').hidden"));
     await run(`el('#url').value='http://127.0.0.1:${address.port}/dispose';el('#send').click()`);
-    await until("return el('#event-list').textContent.includes('close-test')");
+    await until("return el('#event-list').textContent.includes('close-test') && el('[data-res-tab=stream]').getAttribute('aria-selected')==='true' && !el('#stream').hidden");
     const tab = vscode.window.tabGroups.activeTabGroup.activeTab;
     assert.ok(tab); assert.ok(await vscode.window.tabGroups.close(tab));
     await vscode.commands.executeCommand('vscpost.home.focus');
@@ -258,20 +270,31 @@ export async function verifyHover(port: string): Promise<void> {
         await until(`return doc.body.classList.contains('${kind}')`);
       }
       const shell = browser.contexts().flatMap(context => context.pages()).find(item => item.url().includes('workbench')); assert.ok(shell);
-      await run("el('main').style.width='196px';el('[data-codec=md5]').focus()");
+      await run("el('main').style.width='196px'");
+      assert.ok(await run("return el('[data-sidebar-tab=history]').getAttribute('aria-selected')==='true' && !el('#history-panel').hidden && el('#tools-panel').hidden && el('#file-tools').hidden && el('main').scrollWidth<=197"), 'Sidebar defaults to History tab and fits 196px');
+      assert.ok(await run("el('#sidebar-settings-toggle').click();const opened=!el('#sidebar-settings-panel').hidden && !!el('#tool-settings') && !!el('#layout') && el('main').scrollWidth<=197;el('#sidebar-settings-panel').dispatchEvent(new doc.defaultView.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return opened && el('#sidebar-settings-panel').hidden"), 'Settings drawer toggles cleanly via gear icon and Escape within 196px');
+      await run("el('[data-sidebar-tab=history]').focus()");
+      await shell.keyboard.press('ArrowRight');
+      await until("return el('[data-sidebar-tab=tools]').getAttribute('aria-selected')==='true' && !el('#tools-panel').hidden");
+      assert.ok(await run("return el('main').scrollWidth<=197"), 'Tools tab fits 196px');
+      await shell.keyboard.press('ArrowRight');
+      await until("return el('[data-sidebar-tab=files]').getAttribute('aria-selected')==='true' && !el('#file-tools').hidden");
+      assert.ok(await run("return el('main').scrollWidth<=197"), 'Files tab fits 196px');
+      await shell.keyboard.press('ArrowLeft');
+      await until("return el('[data-sidebar-tab=tools]').getAttribute('aria-selected')==='true' && !el('#tools-panel').hidden");
+      await run("el('[data-codec=md5]').focus()");
       await shell.keyboard.press('Enter');
       await until("return el('[data-codec=md5]').getAttribute('aria-pressed')==='true'");
       if (captureDir) await shell.screenshot({path: join(captureDir, '..', 'acceptance-sidebar.png')});
       await shell.keyboard.press('Tab');
       assert.ok(await run("return doc.activeElement!==el('[data-codec=md5]') && el('main').scrollWidth<=197"));
-      console.log('[VSCPost host] in-flight close, three workbench themes and 196px sidebar keyboard activation passed');
+      console.log('[VSCPost host] in-flight close, three workbench themes and 196px 3-tab sidebar keyboard activation passed');
     } finally {await appearance.update('colorTheme', previousTheme, vscode.ConfigurationTarget.Global);}
 
     assert.equal(await run("return doc.querySelectorAll('select').length"), 0);
     await run("el('#tool-catalog summary').click()");
-    assert.ok(await run("return el('#plugin-list').children.length===7 && el('#plugin-list').textContent.includes('radix（API v2）') && el('#plugin-list').textContent.includes('morse（API v2）') && el('#plugin-list').textContent.includes('RC4（不安全）') && el('#plugin-list').textContent.includes('rc4（API v2）') && el('#tool-catalog').textContent.includes('BUILTIN_CODECS') && !el('#tool-catalog').textContent.includes('JWT 示例')"));
+    assert.ok(await run("return el('#plugin-list').children.length===7 && el('#plugin-list').textContent.includes('radix（API v2）') && el('#plugin-list').textContent.includes('morse（API v2）') && el('#plugin-list').textContent.includes('RC4（不安全）') && el('#plugin-list').textContent.includes('rc4（API v2）') && el('#tool-catalog').textContent.includes('BUILTIN_CODECS') && !el('#tool-catalog').textContent.includes('JWT 示例') && el('main').scrollWidth<=197"));
     await run("el('#tool-catalog summary').click()");
-    assert.equal(await run("const sections=[...doc.querySelectorAll('details[data-collapsible]')];el('#fold-controls button').click();const expanded=sections.every(item=>item.open);el('#fold-controls button').click();const collapsed=sections.every(item=>!item.open);el('#fold-controls button').click();return expanded&&collapsed&&sections.every(item=>item.open)"), true, 'E2 sidebar sections expand and collapse together');
     await run(`const field=el('#input');field.focus({preventScroll:true});field.value='0x48656c6c6f';${input("el('#input')")}`);
     await pause(550); assert.ok(await run(`return ${tip}.hidden`), 'disabled Hex is also blocked in the sidebar');
     await run(`const field=el('#input');field.focus({preventScroll:true});field.value='${sample}';${input("el('#input')")}`);
@@ -333,7 +356,8 @@ export async function verifyHover(port: string): Promise<void> {
     await until("return !el('[data-codec=hex]') && el('#tool-editor').hidden");
     assert.equal(sends, 1);
     console.log('[VSCPost host] D1 radix, Morse and RC4 UI conversions; B3 byte views, strict hover, partial results, full chaining and clipboard stubs passed');
-    await until("return el('#history').textContent.includes('PATCH')");
+    await run("el('[data-sidebar-tab=history]').click()");
+    await until("return !el('#history-panel').hidden && el('#history').textContent.includes('PATCH')");
     assert.ok(await run("return !el('#group-name') && !el('#create-group') && el('#history').children.length===2"));
     await run("el('#history li:last-child [data-reopen]').click()");
     run = await findView('#request #query input');
@@ -354,12 +378,12 @@ export async function verifyHover(port: string): Promise<void> {
     await until("return el('#request-name').value==='请求复用'");
     assert.equal(await run("return [el('#method').value,el('#body').value,[...doc.querySelectorAll('#query input[aria-label=\"Query 值\"]')].map(field=>field.value).join(',')].join('|')"), 'PATCH|中文|');
     assert.ok(await run(`return el('#url').value.endsWith('${expectedPath}#local') && !${key}.value`));
-    await run("el('#draft-panel').open=true;el('#save-draft').click()");
+    await run("if(el('#draft-panel').hidden)el('#toggle-save').click();el('#save-draft').click()");
     await until("return el('#save-status').textContent.includes('已保存')");
     assert.equal(sends, 1);
     await run("el('#send').click()");
     await until("return !!el('#response-body .inspectable')");
-    assert.ok(await run("return el('#response-summary').textContent.startsWith('200') && el('#response-body-summary').textContent.includes('B')"));
+    assert.ok(await run("return el('#response-code').textContent.startsWith('200') && el('#response-body-summary').textContent.includes('B') && !el('#response-body-summary').hidden"));
     assert.deepEqual(methods, ['PATCH', 'PATCH']); assert.equal(requestPaths[1], expectedPath);
     run = await findView('#history');
     await until("return el('#history').children.length===3");
@@ -371,7 +395,7 @@ export async function verifyHover(port: string): Promise<void> {
     assert.ok(await run("return el('#saved-requests').textContent.includes('请求复用')"));
     console.log('[VSCPost host] B1 independent draft, save from recent, search, pause and clear passed');
     run = await findView('#request #query input');
-    await run("el('#advanced').open=true");
+    await run("el('[data-req-tab=body]').click()");
     await run(`el('#url').value='http://127.0.0.1:${address.port}/line-ending-probe';el('#url').dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));el('#send').click()`);
     await until("return el('#status').textContent==='已收到 HTTP 响应。'");
     assert.equal(await run("return el('#response-body').textContent"), 'first\r\nsecond\rthird\nslash\\n');
@@ -411,22 +435,22 @@ export async function verifyHover(port: string): Promise<void> {
       assert.equal(wireMethod, 'POST'); assert.equal(wireBody, expected);
     }
     wireBody = ''; wireMethod = '';
-    await run(`el('#body-mode-text').click();el('#method').value='PUT';el('#headers > button').click();
+    await run(`el('[data-req-tab=headers]').click();el('#method').value='PUT';el('#headers > button').click();
       const fields=doc.querySelectorAll('#headers input');['X-Dupe','first','X-Dupe','second'].forEach((text,i)=>fields[i].value=text);
-      el('#body').value='中文\\n\\nlast';${input(bodyBox)};el('#send').click()`);
+      el('[data-req-tab=body]').click();el('#body-mode-text').click();el('#body').value='中文\\n\\nlast';${input(bodyBox)};el('#send').click()`);
     await until("return el('#response-body').textContent==='wire-ok'");
     assert.equal(wireMethod, 'PUT');
     assert.equal(wireHeaders.filter((value, index) => index % 2 === 0 && value.toLowerCase() === 'x-dupe').length, 2);
     assert.equal(wireHeaders[wireHeaders.findIndex((value, index) => index % 2 === 0 && value.toLowerCase() === 'x-dupe') + 1], 'first');
     assert.equal(wireBody, '中文\n\nlast');
     console.log('[VSCPost host] E1 independent Query, two saves, two sends, zero hidden heights, encoded and literal form, repeated headers and multiline body passed');
-    await run("el('#advanced').open=true");
     await envPrefs.update('environments', {schemaVersion: 1, profiles: {loopback: {root: `http://127.0.0.1:${address.port}`}}}, vscode.ConfigurationTarget.Global);
     await until("return [...el('#environment').options].some(option => option.value==='loopback')");
-    await run("el('#auth-panel').open=true;el('#environment').value='loopback';el('#url').value='{{missing}}/auth-probe';el('#send').click()");
+    await run("el('[data-req-tab=auth]').click();el('#environment').value='loopback';el('#environment').dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));el('#url').value='{{missing}}/auth-probe';el('#send').click()");
     await until("return el('#status').textContent.includes('URL 缺少环境变量 missing') && el('#send').textContent==='发送'");
     assert.equal(sends, 2);
-    await run("el('#url').value='{{root}}/auth-probe';el('#auth-kind').value='bearer';el('#auth-kind').dispatchEvent(new doc.defaultView.Event('change'));el('#set-secret').click()");
+    await run("el('#url').value='{{root}}/auth-probe';el('#auth-kind').value='bearer';el('#auth-kind').dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));el('#set-secret').click()");
+    assert.equal(await run("return !el('#badge-auth').hidden && el('#badge-auth').textContent==='loopback · Bearer'"), true, 'Auth tab shows combined environment and auth badge');
     const page = browser.contexts().flatMap(context => context.pages()).find(item => item.url().includes('workbench'));
     assert.ok(page, 'Expected test workbench');
     const password = page.locator('.quick-input-widget input[type=password]');
@@ -437,7 +461,7 @@ export async function verifyHover(port: string): Promise<void> {
     await until("return el('#response-body').textContent==='•••'");
     assert.equal(observedAuth, 'Bearer fixture-token-266');
     assert.equal(sends, 3);
-    await run("el('#advanced').open=true;el('#url').value='{{root}}/form-probe';el('#body-mode-form').click();el('[aria-label=\"表单 名称\"]').value='a';el('[aria-label=\"表单 值\"]').value='你好 +';el('#send').click()");
+    await run("el('[data-req-tab=body]').click();el('#url').value='{{root}}/form-probe';el('#body-mode-form').click();el('[aria-label=\"表单 名称\"]').value='a';el('[aria-label=\"表单 值\"]').value='你好 +';el('#send').click()");
     await until("return el('#response-body').textContent==='form-ok'");
     assert.equal(receivedForm, 'a=%E4%BD%A0%E5%A5%BD+%2B');
     await run("el('#body-mode-file').click();el('#send').click()");
@@ -460,7 +484,7 @@ export async function verifyHover(port: string): Promise<void> {
     } finally {await dialog.update('simpleDialog.enable', previous, vscode.ConfigurationTarget.Global);}
     const beforeImport = sends;
     const command = `curl --url 'http://127.0.0.1:${address.port}/form-probe' --request PUT --data-raw '重复=1&重复=2'`;
-    await run(`el('#exchange').open=true;el('#curl-input').value=${JSON.stringify(command)};el('#import-curl').click()`);
+    await run(`el('[data-req-tab=exchange]').click();el('#curl-input').value=${JSON.stringify(command)};el('#import-curl').click()`);
     await until("return el('#method').value==='PUT' && el('#body').value==='重复=1&重复=2' && el('#auth-kind').value===''");
     for (const client of ['curl', 'fetch', 'python']) {
       await run(`el('#export-${client}').click()`);
@@ -472,15 +496,17 @@ export async function verifyHover(port: string): Promise<void> {
     receivedForm = ''; await run("el('#send').click()");
     await until("return el('#response-body').textContent==='form-ok'");
     assert.equal(sends, beforeImport + 1); assert.equal(receivedForm, '重复=1&重复=2'); assert.equal(methods.at(-1), 'PUT');
-    await until("return el('#phases').textContent.includes('首字节')");
+    await run("el('[data-res-tab=details]').click()");
+    await until("return !el('#res-pane-details').hidden && el('#phases').textContent.includes('首字节')");
     await run(`el('#url').value='http://127.0.0.1:${address.port}/live';el('#send').click()`);
-    await until("return el('#event-list').textContent.includes('第一行\\n第二行') && el('#send').textContent==='取消'");
+    await until("return !el('#stream').hidden && el('[data-res-tab=stream]').getAttribute('aria-selected')==='true' && el('#event-list').textContent.includes('第一行\\n第二行') && el('#send').textContent==='取消'");
     await run("el('#send').click()");
     await until("return el('#status').textContent.includes('已取消') && el('#event-list').textContent.includes('更新') && el('#event-list').textContent.includes('事件 ID：7')");
     const beforePreview = sends;
     await run(`el('#url').value='http://127.0.0.1:${address.port}/render-probe';el('#send').click()`);
-    await until("return !el('#response-render').hidden && !el('#try-render').disabled && el('#render-status').textContent.includes('图片 1')");
-    assert.ok(await run("return !el('#response-render-frame')"));
+    await until("return !el('[data-res-tab=render]').hidden && el('#badge-render').textContent==='HTML' && !el('#try-render').disabled && el('#render-status').textContent.includes('图片 1')");
+    await run("el('[data-res-tab=render]').click()");
+    assert.ok(await run("return !el('#response-render').hidden && !el('#response-render-frame')"));
     await run("el('#try-render').click()");
     // Inspect the actual nested document via the test browser, not the parent's srcdoc string.
     const candidates = page.frames().filter(item => item.parentFrame() !== null);
@@ -503,7 +529,7 @@ export async function verifyHover(port: string): Promise<void> {
       const draft = {url: legacyUrl, method: 'POST', query: [['x', '/'], ['empty', '']], headers: [],
         ...(text === mixed ? {body: text} : {payload: {kind: 'form', fields: [], rawBody: text}})};
       const restore = JSON.stringify({type: 'restoreDraft', draft});
-      await run(`doc.defaultView.dispatchEvent(new doc.defaultView.MessageEvent('message',{data:${restore}}));el('#advanced').open=true`);
+      await run(`doc.defaultView.dispatchEvent(new doc.defaultView.MessageEvent('message',{data:${restore}}));el('[data-req-tab=body]').click()`);
       assert.equal(await run("return el('#url').value"), legacyUrl);
       assert.deepEqual(await run("return [...doc.querySelectorAll('#query input')].map(field=>field.value)"), ['x','/','empty','']);
       if (text === mixed) {
